@@ -131,7 +131,7 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
         {hasPanel && !cycleSplitActive && <ToolbarButton label={controlsOpen ? 'Hide Explore controls' : 'Show Explore controls'} title={controlsOpen ? 'Hide Explore controls' : 'Show Explore controls'} active={controlsOpen} onClick={() => setControlsOpen((open) => !open)}><SlidersHorizontal className="h-4 w-4" /></ToolbarButton>}
       </ViewerHeader>
 
-      {features?.hotspots && <div className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-slate-700/80 bg-panel/94 p-2 shadow-xl backdrop-blur sm:inset-x-auto sm:left-3 sm:max-w-[calc(100%-1.5rem)]">
+      {!!features?.hotspots?.items.length && <div className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-slate-700/80 bg-panel/94 p-2 shadow-xl backdrop-blur sm:inset-x-auto sm:left-3 sm:max-w-[calc(100%-1.5rem)]">
         <HotspotChips viewer={viewer} />
         <HotspotNote viewer={viewer} className="px-1 pt-1.5" />
       </div>}

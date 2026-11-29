@@ -96,7 +96,7 @@ export function ToolbarButton({ label, title, active, onClick, children }: { lab
 /** The row of guided hotspot buttons, if the model has hotspots. */
 export function HotspotChips({ viewer, className = '' }: { viewer: ModelViewerState; className?: string }) {
   const hotspots = viewer.features?.hotspots;
-  if (!hotspots) return null;
+  if (!hotspots?.items.length) return null;
   return <div className={`flex gap-1.5 overflow-x-auto ${className}`} aria-label="Guided model hotspots">
     {hotspots.items.map((hotspot) => {
       const active = viewer.snapshot.activeHotspotId === hotspot.id;

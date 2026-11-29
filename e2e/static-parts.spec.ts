@@ -31,6 +31,19 @@ test('the gallery tile says how many parts can be named, and the Parts list offe
   const { component } = await openModel(page);
   const offered = await component.locator('option').allTextContents();
   for (const part of catalogue.parts) expect(offered, `${part.label} is offered`).toContain(part.label);
+  // This model has no guided tour, so nothing may be drawn for one: no row of chips and no empty bar at the foot of the 3D view.
+  await expect(page.getByLabel('Guided model hotspots')).toHaveCount(0);
+  await expect(page.locator('div.absolute.inset-x-3.bottom-3.z-20')).toHaveCount(0);
+  problems.assertNone();
+});
+
+test('a static model that does have a guided tour still shows its hotspot chips', async ({ page, problems }) => {
+  await page.goto('/#/explore');
+  await appReady(page);
+  await page.locator('button[aria-describedby="capabilities-wright-1903-engine"]').click();
+  const chips = page.getByLabel('Guided model hotspots');
+  await expect(chips).toBeVisible({ timeout: 120_000 });
+  await expect(chips.getByRole('button')).toHaveCount(6);
   problems.assertNone();
 });
 
