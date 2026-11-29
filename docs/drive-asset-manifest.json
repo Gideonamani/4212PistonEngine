@@ -63,49 +63,49 @@
   "web_assets": [
     {
       "path": "web/accessory-drives.glb.gz",
-      "drive_id": "1XvJEmKlqinF8H8CCPB5GcwUoHXfySQSv",
+      "drive_id": "1VYhoL0JH7X2Jqi3WuQOQ21vac1kSN04T",
       "bytes": 12756506,
       "sha256": "5511d366c61e7368999a5418e95af356c622895f12cd4ed84ab55b996f0d8356"
     },
     {
       "path": "web/cylinder-reviewed-20261001.glb.gz",
-      "drive_id": "1CwfNUitCMgFcHJPJg66RZtqRSD2ZEhkH",
+      "drive_id": "1fDoXsIj75t2dgnMAPSpycLGc1N0MVY0U",
       "bytes": 15937570,
       "sha256": "b34300914d27a5f133eb31f434da0bf7cfff8b8fc11e0e56734708c217c29e7a"
     },
     {
       "path": "web/hydraulic-tappet.glb.gz",
-      "drive_id": "1u8hplcsX8Au9v9fOGPrEFUkwDouYhn2v",
+      "drive_id": "1TFVZmastBZzCOOOgSq-plv87Y41q58hN",
       "bytes": 7126499,
       "sha256": "0e2632609a9ec7c5f3691aec1a7b06aad6337a84adde6d6a43a2bb2d68c21d0b"
     },
     {
       "path": "web/oil-pump.glb.gz",
-      "drive_id": "167cbQkDPiIE6nYG1kyhURez_FLnnmVCK",
+      "drive_id": "1uAN1k_m0oDTXXtFjoZOAVQtkH6WaVv5S",
       "bytes": 4696163,
       "sha256": "0322990a175dde3486278d98de7edafb8c948d7aeb801bea86f1194da1fd6287"
     },
     {
       "path": "web/wright-1903-engine.glb",
-      "drive_id": "1qzyRZ0tkt6xRuHlvknFD4r1QRvjy6ExV",
+      "drive_id": "1CH3cAFzduZAA1l4oOzsKMGr1OH0cR0aM",
       "bytes": 9565828,
       "sha256": "e626ab347a7f587fee2169f81ac3516185aef033adf32c920533f85293b52daf"
     },
     {
       "path": "web/engine.glb.gz",
-      "drive_id": "1Z8y-Y-GGT50irsGoh6ycQ-iC4NhmuTSY",
+      "drive_id": "1brAFCIEoGE8n1ZVOoc5SCKEQJtKDDV34",
       "bytes": 4228178,
       "sha256": "cdaa357e0888b5c89ad0a2135b1536b71a6a4099930b67af1993058c430caf0f"
     },
     {
       "path": "web/wright-1903-reconstruction.glb.gz",
-      "drive_id": "1UrekBX3HsJecVKka0RM6KCkU_ptU6GIE",
+      "drive_id": "1uLDrf2lEJaaCmn3mCFzXPS6poil-R9nk",
       "bytes": 6141633,
       "sha256": "42b0e6f9595d843d86a35db949ae6c261a2445e47424db64cbc6c0c426904487"
     },
     {
       "path": "web/langley-manly-balzer-1903.glb.gz",
-      "drive_id": "1tf0GcP5rRQt5Z0N8AikKZEuTbIfQAETR",
+      "drive_id": "1wA1kty47TGwG0O34HrHyQS9rcQPUpxWl",
       "bytes": 12452028,
       "sha256": "3b20b0050a0af9acd0a535204b9e57c3680c40e3b9c0363b9550f8e0a7d4016a"
     },
@@ -117,7 +117,7 @@
     },
     {
       "path": "web/gtsio520-r10-static-opt1.glb.gz",
-      "drive_id": "1Gx9nOjT-p9xMKlGJ4yrj3z26d5akxKaI",
+      "drive_id": "1dLAkK0bTVuFYQfjPtvqtyEvUgU0_98lO",
       "bytes": 12019746,
       "sha256": "bcc141fafe3a282aecc686195ea97b9f1fe43fc58a215ad0102ebfecfccee549"
     },
@@ -138,6 +138,24 @@
       "drive_id": "1fXqWdCHwd_BIRXRWirUdL66JSDLw8ID8",
       "bytes": 134999,
       "sha256": "6245c759e7872f867f40f861ea52bafc899d916df2e396ade832c47cf8d6a8e4"
+    },
+    {
+      "path": "web/lycoming-io320-b1a.glb.gz",
+      "drive_id": "1Eth-TQnqMN2dBiP-5bXYXBh1voStPggR",
+      "bytes": 13452592,
+      "sha256": "3ba8085b0b3bf90ab4130ffffdced053c23fa550ae1d01a3f50089441a23a552"
+    },
+    {
+      "path": "web/lycoming-o320-d2j.glb.gz",
+      "drive_id": "1lDDZsYE3lH3sRI2UUMHZMOL0G1D8u6bC",
+      "bytes": 11289021,
+      "sha256": "abb502e62cf06d3405d565d33b500590cf9995e9de77aa67503b0c866f6cacc8"
+    },
+    {
+      "path": "web/bendix-s20-cutaway.glb.gz",
+      "drive_id": "1MXEI3Yro3A4S1_-21cmIRH_jZxtLbWkw",
+      "bytes": 766105,
+      "sha256": "34981e0d27d35d3a8d26fa67f78f6e3ac5a9025b59eaab0e706ea0ff87a8bd81"
     }
   ],
   "history_policy": "New unpublished accessory commits exclude model binaries. Existing published history retained; native CAD and exported GLBs are no longer tracked going forward.",
