@@ -516,14 +516,14 @@
       }
     ],
     "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
-    "partCatalogueUrl": "./lycoming-io320-b1a-parts.json?v=bd1df90376d1",
+    "partCatalogueUrl": "./lycoming-io320-b1a-parts.json?v=509abc05abd9",
     "sources": [
       {
-        "localUrl": "./lycoming-io320-b1a.glb.gz?v=3ba8085b0b3b",
+        "localUrl": "./lycoming-io320-b1a.glb.gz?v=953ac9586c57",
         "compressed": true,
-        "transferBytes": 13452592,
-        "decodedBytes": 27368324,
-        "driveId": "1Eth-TQnqMN2dBiP-5bXYXBh1voStPggR"
+        "transferBytes": 5772068,
+        "decodedBytes": 9438760,
+        "driveId": "1oGTYHoQetCwEOPDCFHWcX2RMlwsyE58T"
       }
     ]
   },
@@ -541,14 +541,14 @@
       }
     ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
-    "partCatalogueUrl": "./lycoming-o320-d2j-parts.json?v=c8165ba81721",
+    "partCatalogueUrl": "./lycoming-o320-d2j-parts.json?v=05c0ce01d7f1",
     "sources": [
       {
-        "localUrl": "./lycoming-o320-d2j.glb.gz?v=abb502e62cf0",
+        "localUrl": "./lycoming-o320-d2j.glb.gz?v=f3a06ba68b59",
         "compressed": true,
-        "transferBytes": 11289021,
-        "decodedBytes": 22658728,
-        "driveId": "1lDDZsYE3lH3sRI2UUMHZMOL0G1D8u6bC"
+        "transferBytes": 4826563,
+        "decodedBytes": 7853992,
+        "driveId": "1uqpSNBQjejcrCBwmTuIiqo9MdAkyQlYG"
       }
     ]
   },

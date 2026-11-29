@@ -1,7 +1,7 @@
 {
   "schema": "4212.static-parts/v1",
   "model": "lycoming-o320-d2j",
-  "asset_sha256": "650ad506a595bdae195857ba96f7b2c68ebd0f8a8b2f462fc63bcb64529ba2da",
+  "asset_sha256": "3b89498d293b3f585a8674925dffa75bdf4d096b154456c85a2b24deea2f7528",
   "evidence": "reconstructed",
   "source": "Exported node names of the model file; groups and labels are generated from them.",
   "groups": [
