@@ -1,0 +1,517 @@
+{
+  "schema": "4212.static-parts/v1",
+  "model": "bendix-s20-magneto",
+  "asset_sha256": "ffe07ab2e1a59712d265dfb72b00949be80aaae225a0f514ea8d85f917b7ab70",
+  "evidence": "reconstructed",
+  "source": "Exported node names of the model file; groups and labels are generated from them.",
+  "groups": [
+    {
+      "id": "whole",
+      "label": "Whole parts"
+    },
+    {
+      "id": "cut",
+      "label": "Cut-through parts"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pc303_01_magneto_housing_1",
+      "label": "Magneto housing 1 (PC-303 item 1)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_01_magneto_housing_1."
+    },
+    {
+      "id": "pc303_01_magneto_housing_1_section/pc303_01_magneto_housing_1_section_1",
+      "label": "Magneto housing 1 section 1 (PC-303 item 1)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_01_magneto_housing_1_section/pc303_01_magneto_housing_1_section_1."
+    },
+    {
+      "id": "pc303_01_magneto_housing_1_section/pc303_01_magneto_housing_1_section_2",
+      "label": "Magneto housing 1 section 2 (PC-303 item 1)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_01_magneto_housing_1_section/pc303_01_magneto_housing_1_section_2."
+    },
+    {
+      "id": "pc303_02_housing_vent_1",
+      "label": "Housing vent 1 (PC-303 item 2)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_02_housing_vent_1."
+    },
+    {
+      "id": "pc303_03_ignition_coil_1",
+      "label": "Ignition coil 1 (PC-303 item 3)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_03_ignition_coil_1."
+    },
+    {
+      "id": "pc303_04_coil_core_clamp_1",
+      "label": "Coil core clamp 1 (PC-303 item 4)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_04_coil_core_clamp_1."
+    },
+    {
+      "id": "pc303_04_coil_core_clamp_2",
+      "label": "Coil core clamp 2 (PC-303 item 4)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_04_coil_core_clamp_2."
+    },
+    {
+      "id": "pc303_05_clamp_and_vent_screw_1",
+      "label": "Clamp and vent screw 1 (PC-303 item 5)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_05_clamp_and_vent_screw_1."
+    },
+    {
+      "id": "pc303_05_clamp_and_vent_screw_2",
+      "label": "Clamp and vent screw 2 (PC-303 item 5)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_05_clamp_and_vent_screw_2."
+    },
+    {
+      "id": "pc303_05_clamp_and_vent_screw_3",
+      "label": "Clamp and vent screw 3 (PC-303 item 5)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_05_clamp_and_vent_screw_3."
+    },
+    {
+      "id": "pc303_06_drive_ball_bearing_1",
+      "label": "Drive ball bearing 1 (PC-303 item 6)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_06_drive_ball_bearing_1."
+    },
+    {
+      "id": "pc303_07_drive_selected_shim_1",
+      "label": "Drive selected shim 1 (PC-303 item 7)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_07_drive_selected_shim_1."
+    },
+    {
+      "id": "pc303_08_rotating_magnet_1",
+      "label": "Rotating magnet 1 (PC-303 item 8)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_08_rotating_magnet_1."
+    },
+    {
+      "id": "pc303_09_woodruff_key_1",
+      "label": "Woodruff key 1 (PC-303 item 9)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_09_woodruff_key_1."
+    },
+    {
+      "id": "pc303_09_woodruff_key_2",
+      "label": "Woodruff key 2 (PC-303 item 9)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_09_woodruff_key_2."
+    },
+    {
+      "id": "pc303_09_woodruff_key_3",
+      "label": "Woodruff key 3 (PC-303 item 9)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_09_woodruff_key_3."
+    },
+    {
+      "id": "pc303_10_small_drive_gear_1",
+      "label": "Small drive gear 1 (PC-303 item 10)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_10_small_drive_gear_1."
+    },
+    {
+      "id": "pc303_11_breaker_plain_washer_1",
+      "label": "Breaker plain washer 1 (PC-303 item 11)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_11_breaker_plain_washer_1."
+    },
+    {
+      "id": "pc303_12_breaker_selected_shim_1",
+      "label": "Breaker selected shim 1 (PC-303 item 12)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_12_breaker_selected_shim_1."
+    },
+    {
+      "id": "pc303_13_breaker_ball_bearing_1",
+      "label": "Breaker ball bearing 1 (PC-303 item 13)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_13_breaker_ball_bearing_1."
+    },
+    {
+      "id": "pc303_14_breaker_cam_1",
+      "label": "Breaker cam 1 (PC-303 item 14)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_14_breaker_cam_1."
+    },
+    {
+      "id": "pc303_15_cam_screw_washer_1",
+      "label": "Cam screw washer 1 (PC-303 item 15)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_15_cam_screw_washer_1."
+    },
+    {
+      "id": "pc303_16_cam_screw_1",
+      "label": "Cam screw 1 (PC-303 item 16)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_16_cam_screw_1."
+    },
+    {
+      "id": "pc303_17_distributor_housing_1",
+      "label": "Distributor housing 1 (PC-303 item 17)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_17_distributor_housing_1."
+    },
+    {
+      "id": "pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_1",
+      "label": "Distributor housing 1 section 1 (PC-303 item 17)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_1."
+    },
+    {
+      "id": "pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_2",
+      "label": "Distributor housing 1 section 2 (PC-303 item 17)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_2."
+    },
+    {
+      "id": "pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_3",
+      "label": "Distributor housing 1 section 3 (PC-303 item 17)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_17_distributor_housing_1_section/pc303_17_distributor_housing_1_section_3."
+    },
+    {
+      "id": "pc303_18_distributor_housing_plug_1",
+      "label": "Distributor housing plug 1 (PC-303 item 18)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_18_distributor_housing_plug_1."
+    },
+    {
+      "id": "pc303_19_distributor_block_1",
+      "label": "Distributor block 1 (PC-303 item 19)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_19_distributor_block_1."
+    },
+    {
+      "id": "pc303_20_output_contact_spring_1",
+      "label": "Output contact spring 1 (PC-303 item 20)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_20_output_contact_spring_1."
+    },
+    {
+      "id": "pc303_20_output_contact_spring_2",
+      "label": "Output contact spring 2 (PC-303 item 20)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_20_output_contact_spring_2."
+    },
+    {
+      "id": "pc303_20_output_contact_spring_3",
+      "label": "Output contact spring 3 (PC-303 item 20)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_20_output_contact_spring_3."
+    },
+    {
+      "id": "pc303_20_output_contact_spring_4",
+      "label": "Output contact spring 4 (PC-303 item 20)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_20_output_contact_spring_4."
+    },
+    {
+      "id": "pc303_21_electrode_felt_strip_1",
+      "label": "Electrode felt strip 1 (PC-303 item 21)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_21_electrode_felt_strip_1."
+    },
+    {
+      "id": "pc303_22_distributor_felt_washer_1",
+      "label": "Distributor felt washer 1 (PC-303 item 22)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_22_distributor_felt_washer_1."
+    },
+    {
+      "id": "pc303_23_distributor_block_screw_1",
+      "label": "Distributor block screw 1 (PC-303 item 23)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_23_distributor_block_screw_1."
+    },
+    {
+      "id": "pc303_23_distributor_block_screw_2",
+      "label": "Distributor block screw 2 (PC-303 item 23)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_23_distributor_block_screw_2."
+    },
+    {
+      "id": "pc303_23_distributor_block_screw_3",
+      "label": "Distributor block screw 3 (PC-303 item 23)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_23_distributor_block_screw_3."
+    },
+    {
+      "id": "pc303_24_large_distributor_gear_1",
+      "label": "Large distributor gear 1 (PC-303 item 24)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_24_large_distributor_gear_1."
+    },
+    {
+      "id": "pc303_25_distributor_axle_washer_1",
+      "label": "Distributor axle washer 1 (PC-303 item 25)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_25_distributor_axle_washer_1."
+    },
+    {
+      "id": "pc303_26_distributor_retaining_ring_1",
+      "label": "Distributor retaining ring 1 (PC-303 item 26)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_26_distributor_retaining_ring_1."
+    },
+    {
+      "id": "pc303_27_distributor_brush_1",
+      "label": "Distributor brush 1 (PC-303 item 27)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_27_distributor_brush_1."
+    },
+    {
+      "id": "pc303_28_housing_join_screw_1",
+      "label": "Housing join screw 1 (PC-303 item 28)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_28_housing_join_screw_1."
+    },
+    {
+      "id": "pc303_28_housing_join_screw_2",
+      "label": "Housing join screw 2 (PC-303 item 28)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_28_housing_join_screw_2."
+    },
+    {
+      "id": "pc303_28_housing_join_screw_3",
+      "label": "Housing join screw 3 (PC-303 item 28)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_28_housing_join_screw_3."
+    },
+    {
+      "id": "pc303_28_housing_join_screw_4",
+      "label": "Housing join screw 4 (PC-303 item 28)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_28_housing_join_screw_4."
+    },
+    {
+      "id": "pc303_28_housing_join_screw_5",
+      "label": "Housing join screw 5 (PC-303 item 28)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_28_housing_join_screw_5."
+    },
+    {
+      "id": "pc303_29_tungsten_breaker_contacts_1",
+      "label": "Tungsten breaker contacts 1 (PC-303 item 29)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_29_tungsten_breaker_contacts_1."
+    },
+    {
+      "id": "pc303_30_contact_plain_washer_1",
+      "label": "Contact plain washer 1 (PC-303 item 30)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_30_contact_plain_washer_1."
+    },
+    {
+      "id": "pc303_31_breaker_and_capacitor_screw_1",
+      "label": "Breaker and capacitor screw 1 (PC-303 item 31)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_31_breaker_and_capacitor_screw_1."
+    },
+    {
+      "id": "pc303_31_breaker_and_capacitor_screw_2",
+      "label": "Breaker and capacitor screw 2 (PC-303 item 31)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_31_breaker_and_capacitor_screw_2."
+    },
+    {
+      "id": "pc303_31_breaker_and_capacitor_screw_3",
+      "label": "Breaker and capacitor screw 3 (PC-303 item 31)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_31_breaker_and_capacitor_screw_3."
+    },
+    {
+      "id": "pc303_32_capacitor_1",
+      "label": "Capacitor 1 (PC-303 item 32)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_32_capacitor_1."
+    },
+    {
+      "id": "pc303_33_ground_leaf_spring_1",
+      "label": "Ground leaf spring 1 (PC-303 item 33)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_33_ground_leaf_spring_1."
+    },
+    {
+      "id": "pc303_34_ground_lockwasher_1",
+      "label": "Ground lockwasher 1 (PC-303 item 34)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_34_ground_lockwasher_1."
+    },
+    {
+      "id": "pc303_35_ground_fillister_screw_1",
+      "label": "Ground fillister screw 1 (PC-303 item 35)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_35_ground_fillister_screw_1."
+    },
+    {
+      "id": "pc303_36_breaker_cover_1",
+      "label": "Breaker cover 1 (PC-303 item 36)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_36_breaker_cover_1."
+    },
+    {
+      "id": "pc303_37_ventilator_screen_1",
+      "label": "Ventilator screen 1 (PC-303 item 37)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_37_ventilator_screen_1."
+    },
+    {
+      "id": "pc303_38_ventilator_retainer_1",
+      "label": "Ventilator retainer 1 (PC-303 item 38)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_38_ventilator_retainer_1."
+    },
+    {
+      "id": "pc303_39_ventilator_shield_washer_1",
+      "label": "Ventilator shield washer 1 (PC-303 item 39)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_39_ventilator_shield_washer_1."
+    },
+    {
+      "id": "pc303_40_ventilator_shield_1",
+      "label": "Ventilator shield 1 (PC-303 item 40)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_40_ventilator_shield_1."
+    },
+    {
+      "id": "pc303_41_breaker_cover_screw_1",
+      "label": "Breaker cover screw 1 (PC-303 item 41)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_41_breaker_cover_screw_1."
+    },
+    {
+      "id": "pc303_41_breaker_cover_screw_2",
+      "label": "Breaker cover screw 2 (PC-303 item 41)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_41_breaker_cover_screw_2."
+    },
+    {
+      "id": "pc303_41_breaker_cover_screw_3",
+      "label": "Breaker cover screw 3 (PC-303 item 41)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_41_breaker_cover_screw_3."
+    },
+    {
+      "id": "pc303_41_breaker_cover_screw_4",
+      "label": "Breaker cover screw 4 (PC-303 item 41)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_41_breaker_cover_screw_4."
+    },
+    {
+      "id": "pc303_42_drive_sleeve_bearing_1",
+      "label": "Drive sleeve bearing 1 (PC-303 item 42)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_42_drive_sleeve_bearing_1."
+    },
+    {
+      "id": "pc303_43_drive_oil_seal_1",
+      "label": "Drive oil seal 1 (PC-303 item 43)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_43_drive_oil_seal_1."
+    },
+    {
+      "id": "pc303_44_oil_deflector_1",
+      "label": "Oil deflector 1 (PC-303 item 44)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_44_oil_deflector_1."
+    },
+    {
+      "id": "pc303_47_impulse_stop_pin_1",
+      "label": "Impulse stop pin 1 (PC-303 item 47)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_47_impulse_stop_pin_1."
+    },
+    {
+      "id": "pc303_47_impulse_stop_pin_2",
+      "label": "Impulse stop pin 2 (PC-303 item 47)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_47_impulse_stop_pin_2."
+    },
+    {
+      "id": "pc303_49_impulse_cam_and_weights_1",
+      "label": "Impulse cam and weights 1 (PC-303 item 49)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_49_impulse_cam_and_weights_1."
+    },
+    {
+      "id": "pc303_50_flat_impulse_spring_1",
+      "label": "Flat impulse spring 1 (PC-303 item 50)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_50_flat_impulse_spring_1."
+    },
+    {
+      "id": "pc303_51_impulse_coupling_body_1",
+      "label": "Impulse coupling body 1 (PC-303 item 51)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_51_impulse_coupling_body_1."
+    },
+    {
+      "id": "pc303_51_impulse_coupling_body_1_section/pc303_51_impulse_coupling_body_1_section_1",
+      "label": "Impulse coupling body 1 section 1 (PC-303 item 51)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_51_impulse_coupling_body_1_section/pc303_51_impulse_coupling_body_1_section_1."
+    },
+    {
+      "id": "pc303_51_impulse_coupling_body_1_section/pc303_51_impulse_coupling_body_1_section_2",
+      "label": "Impulse coupling body 1 section 2 (PC-303 item 51)",
+      "group": "cut",
+      "description": "Cut-through parts. Name in the model file: pc303_51_impulse_coupling_body_1_section/pc303_51_impulse_coupling_body_1_section_2."
+    },
+    {
+      "id": "pc303_52_impulse_plain_washer_1",
+      "label": "Impulse plain washer 1 (PC-303 item 52)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_52_impulse_plain_washer_1."
+    },
+    {
+      "id": "pc303_53_impulse_bushing_1",
+      "label": "Impulse bushing 1 (PC-303 item 53)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_53_impulse_bushing_1."
+    },
+    {
+      "id": "pc303_54_drive_lockwasher_1",
+      "label": "Drive lockwasher 1 (PC-303 item 54)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_54_drive_lockwasher_1."
+    },
+    {
+      "id": "pc303_55_impulse_drive_nut_1",
+      "label": "Impulse drive nut 1 (PC-303 item 55)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_55_impulse_drive_nut_1."
+    },
+    {
+      "id": "pc303_56_drive_cotter_pin_1",
+      "label": "Drive cotter pin 1 (PC-303 item 56)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_56_drive_cotter_pin_1."
+    },
+    {
+      "id": "pc303_57_identification_plate_1",
+      "label": "Identification plate 1 (PC-303 item 57)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_57_identification_plate_1."
+    },
+    {
+      "id": "pc303_58_identification_drive_screw_1",
+      "label": "Identification drive screw 1 (PC-303 item 58)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_58_identification_drive_screw_1."
+    },
+    {
+      "id": "pc303_58_identification_drive_screw_2",
+      "label": "Identification drive screw 2 (PC-303 item 58)",
+      "group": "whole",
+      "description": "Whole parts. Name in the model file: pc303_58_identification_drive_screw_2."
+    }
+  ]
+}

@@ -509,8 +509,14 @@
     "headerLabel": "LYCOMING \u00b7 IO-320-B1A",
     "adapter": "static-gltf",
     "summary": "Fuel-injected Lycoming IO-320-B1A engine study with installed accessories and visible routing.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "239 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
+    "partCatalogueUrl": "./lycoming-io320-b1a-parts.json?v=bd1df90376d1",
     "sources": [
       {
         "localUrl": "./lycoming-io320-b1a.glb.gz?v=3ba8085b0b3b",
@@ -528,8 +534,14 @@
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
     "adapter": "static-gltf",
     "summary": "Carbureted Lycoming O-320-D2J engine study with its induction sump, carburetor and variant accessories.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "157 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
+    "partCatalogueUrl": "./lycoming-o320-d2j-parts.json?v=c8165ba81721",
     "sources": [
       {
         "localUrl": "./lycoming-o320-d2j.glb.gz?v=abb502e62cf0",
@@ -547,8 +559,14 @@
     "headerLabel": "BENDIX \u00b7 S-20 MAGNETO",
     "adapter": "static-gltf",
     "summary": "Static cutaway of the Bendix S-20 aircraft magneto, reconstructed from the manual; no motion is shown.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "83 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/bendix-s20-magneto.webp",
+    "partCatalogueUrl": "./bendix-s20-magneto-parts.json?v=e3a0d42dbc95",
     "sources": [
       {
         "localUrl": "./bendix-s20-cutaway.glb.gz?v=34981e0d27d3",

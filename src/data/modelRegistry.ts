@@ -44,6 +44,8 @@ export type ModelDefinition = {
   contractUrl?: string;
   /** Learner-facing part names and explanations (e.g. web/gtsio520-r10-parts.json), projected from the part store (knowledge/part-cards/parts, docs/part-store.md). Its `model` field must equal this model's id. */
   partDetailsUrl?: string;
+  /** A static model's list of tappable parts, generated from the exported node names of its file (scripts/build_part_catalogue.mjs, schema in core/static-parts.mjs). Present means the model claims the `parts` capability. */
+  partCatalogueUrl?: string;
   sourceUrl?: string;
   sourceLabel?: string;
   license?: string;
