@@ -138,6 +138,24 @@
       "drive_id": "1fXqWdCHwd_BIRXRWirUdL66JSDLw8ID8",
       "bytes": 134999,
       "sha256": "6245c759e7872f867f40f861ea52bafc899d916df2e396ade832c47cf8d6a8e4"
+    },
+    {
+      "path": "web/lycoming-io320-b1a.glb.gz",
+      "drive_id": "1Eth-TQnqMN2dBiP-5bXYXBh1voStPggR",
+      "bytes": 13452592,
+      "sha256": "3ba8085b0b3bf90ab4130ffffdced053c23fa550ae1d01a3f50089441a23a552"
+    },
+    {
+      "path": "web/lycoming-o320-d2j.glb.gz",
+      "drive_id": "1lDDZsYE3lH3sRI2UUMHZMOL0G1D8u6bC",
+      "bytes": 11289021,
+      "sha256": "abb502e62cf06d3405d565d33b500590cf9995e9de77aa67503b0c866f6cacc8"
+    },
+    {
+      "path": "web/bendix-s20-cutaway.glb.gz",
+      "drive_id": "1MXEI3Yro3A4S1_-21cmIRH_jZxtLbWkw",
+      "bytes": 766105,
+      "sha256": "34981e0d27d35d3a8d26fa67f78f6e3ac5a9025b59eaab0e706ea0ff87a8bd81"
     }
   ],
   "history_policy": "New unpublished accessory commits exclude model binaries. Existing published history retained; native CAD and exported GLBs are no longer tracked going forward.",

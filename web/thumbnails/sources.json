@@ -369,6 +369,24 @@
         "path": "explore-two-stroke-cylinder.webp",
         "credit": "Rendered from the app's illustrative 2-stroke loop-scavenged cylinder teaching model",
         "license": "Course material"
+      },
+      "lycoming-io320-b1a": {
+        "kind": "render",
+        "path": "explore-lycoming-io320-b1a.webp",
+        "credit": "Rendered from the app's Lycoming IO-320-B1A engine study model",
+        "license": "Course material"
+      },
+      "lycoming-o320-d2j": {
+        "kind": "render",
+        "path": "explore-lycoming-o320-d2j.webp",
+        "credit": "Rendered from the app's Lycoming O-320-D2J engine study model",
+        "license": "Course material"
+      },
+      "bendix-s20-magneto": {
+        "kind": "render",
+        "path": "explore-bendix-s20-magneto.webp",
+        "credit": "Rendered from the app's Bendix S-20 magneto cutaway model",
+        "license": "Course material"
       }
     }
   },

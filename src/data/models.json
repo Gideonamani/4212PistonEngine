@@ -501,5 +501,62 @@
     ],
     "componentCatalogueUrl": "./two-stroke-cylinder-components.json?v=04c952c04c31",
     "motionProfileUrl": "./two-stroke-cylinder-motion.json?v=04c952c04c31"
+  },
+  {
+    "id": "lycoming-io320-b1a",
+    "label": "Lycoming IO-320-B1A engine",
+    "shortLabel": "IO-320-B1A",
+    "headerLabel": "LYCOMING \u00b7 IO-320-B1A",
+    "adapter": "static-gltf",
+    "summary": "Fuel-injected Lycoming IO-320-B1A engine study with installed accessories and visible routing.",
+    "capabilities": [],
+    "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
+    "sources": [
+      {
+        "localUrl": "./lycoming-io320-b1a.glb.gz?v=3ba8085b0b3b",
+        "compressed": true,
+        "transferBytes": 13452592,
+        "decodedBytes": 27368324,
+        "driveId": "1Eth-TQnqMN2dBiP-5bXYXBh1voStPggR"
+      }
+    ]
+  },
+  {
+    "id": "lycoming-o320-d2j",
+    "label": "Lycoming O-320-D2J engine",
+    "shortLabel": "O-320-D2J",
+    "headerLabel": "LYCOMING \u00b7 O-320-D2J",
+    "adapter": "static-gltf",
+    "summary": "Carbureted Lycoming O-320-D2J engine study with its induction sump, carburetor and variant accessories.",
+    "capabilities": [],
+    "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
+    "sources": [
+      {
+        "localUrl": "./lycoming-o320-d2j.glb.gz?v=abb502e62cf0",
+        "compressed": true,
+        "transferBytes": 11289021,
+        "decodedBytes": 22658728,
+        "driveId": "1lDDZsYE3lH3sRI2UUMHZMOL0G1D8u6bC"
+      }
+    ]
+  },
+  {
+    "id": "bendix-s20-magneto",
+    "label": "Bendix S-20 magneto, cutaway",
+    "shortLabel": "S-20 magneto",
+    "headerLabel": "BENDIX \u00b7 S-20 MAGNETO",
+    "adapter": "static-gltf",
+    "summary": "Static cutaway of the Bendix S-20 aircraft magneto, reconstructed from the manual; no motion is shown.",
+    "capabilities": [],
+    "previewUrl": "./model-previews/bendix-s20-magneto.webp",
+    "sources": [
+      {
+        "localUrl": "./bendix-s20-cutaway.glb.gz?v=34981e0d27d3",
+        "compressed": true,
+        "transferBytes": 766105,
+        "decodedBytes": 1470900,
+        "driveId": "1MXEI3Yro3A4S1_-21cmIRH_jZxtLbWkw"
+      }
+    ]
   }
 ]

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const registry=JSON.parse(fs.readFileSync(new URL('../src/data/models.json',import.meta.url),'utf8'));
 
-assert.deepEqual(registry.map(model=>model.id),['cylinder','gtsio520-h-v5-teaching-engine','gtsio520-h-r10-mechanism-study','wright-1903-engine','wright-1903-reconstruction','langley-manly-balzer-1903','gnome-monosoupape-1913','merlin-iii-operating-study-4','hydraulic-tappet','oil-pump','accessory-drives','diesel-cylinder','two-stroke-cylinder']);
-assert.deepEqual(registry.map(model=>model.adapter),['operating-cylinder','full-engine','animated-study','static-gltf','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','operating-cylinder','operating-cylinder']);
+assert.deepEqual(registry.map(model=>model.id),['cylinder','gtsio520-h-v5-teaching-engine','gtsio520-h-r10-mechanism-study','wright-1903-engine','wright-1903-reconstruction','langley-manly-balzer-1903','gnome-monosoupape-1913','merlin-iii-operating-study-4','hydraulic-tappet','oil-pump','accessory-drives','diesel-cylinder','two-stroke-cylinder','lycoming-io320-b1a','lycoming-o320-d2j','bendix-s20-magneto']);
+assert.deepEqual(registry.map(model=>model.adapter),['operating-cylinder','full-engine','animated-study','static-gltf','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','operating-cylinder','operating-cylinder','static-gltf','static-gltf','static-gltf']);
 assert.equal(new Set(registry.map(model=>model.id)).size,registry.length,'model ids must be unique');
 assert.ok(registry.every(model=>model.label&&model.shortLabel&&model.summary));
 assert.ok(registry.every(model=>!('imageType' in model)),'card pictures come from previewUrl, not a guessed illustration type');
@@ -17,7 +17,10 @@ assert.ok(registry.every(model=>/[.]$/.test(model.summary)),'a summary ends in a
 // Capabilities: the five icons, in a fixed order, at most one each, each carrying the note its tooltip shows.
 const KINDS=['animated','exploded','section','parts','tour'];
 for (const model of registry) {
-  assert.ok(Array.isArray(model.capabilities)&&model.capabilities.length>=1&&model.capabilities.length<=5,`${model.id}: one to five capabilities`);
+  // A static reference with no hotspots has no feature to claim: it has no catalogue for "parts", no section, no motion and no tour. Every
+  // other adapter must claim at least one. Each icon is a claim the model keeps, so an honest empty list beats an invented one.
+  const minimum=model.adapter==='static-gltf'&&!(Array.isArray(model.hotspots)&&model.hotspots.length>0)?0:1;
+  assert.ok(Array.isArray(model.capabilities)&&model.capabilities.length>=minimum&&model.capabilities.length<=5,`${model.id}: ${minimum===0?'at most five':'one to five'} capabilities`);
   const kinds=model.capabilities.map(item=>item.kind);
   assert.ok(kinds.every(kind=>KINDS.includes(kind)),`${model.id}: unknown capability kind in ${kinds}`);
   assert.deepEqual(kinds,KINDS.filter(kind=>kinds.includes(kind)),`${model.id}: capabilities must be unique and in the fixed order`);
