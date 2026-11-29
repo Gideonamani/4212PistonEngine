@@ -1,0 +1,1489 @@
+{
+  "schema": "4212.static-parts/v1",
+  "model": "lycoming-io320-b1a",
+  "asset_sha256": "13cc41120746bb2c3aa94aa77b6c6ab1152f4f5a197fc0fc65ae7d5a3e1218d0",
+  "evidence": "reconstructed",
+  "source": "Exported node names of the model file; groups and labels are generated from them.",
+  "groups": [
+    {
+      "id": "crankcase",
+      "label": "Crankcase and crankshaft"
+    },
+    {
+      "id": "cylinder-1",
+      "label": "Cylinder 1"
+    },
+    {
+      "id": "cylinder-2",
+      "label": "Cylinder 2"
+    },
+    {
+      "id": "cylinder-3",
+      "label": "Cylinder 3"
+    },
+    {
+      "id": "cylinder-4",
+      "label": "Cylinder 4"
+    },
+    {
+      "id": "sump",
+      "label": "Oil sump and filter"
+    },
+    {
+      "id": "accessory-housing",
+      "label": "Accessory housing and oil pump"
+    },
+    {
+      "id": "ignition",
+      "label": "Ignition"
+    },
+    {
+      "id": "fuel-induction",
+      "label": "Fuel and induction"
+    },
+    {
+      "id": "governor-vacuum",
+      "label": "Governor and vacuum pump"
+    },
+    {
+      "id": "starter-charging",
+      "label": "Starter and charging"
+    }
+  ],
+  "parts": [
+    {
+      "id": "Crankcase_Right_Half_72082",
+      "label": "Crankcase Right Half 72082",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: Crankcase_Right_Half_72082."
+    },
+    {
+      "id": "Crankcase_Left_Half_72081",
+      "label": "Crankcase Left Half 72081",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: Crankcase_Left_Half_72081."
+    },
+    {
+      "id": "Cylinder 1 · nitrided_barrel",
+      "label": "Cylinder 1 · nitrided barrel",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · nitrided_barrel."
+    },
+    {
+      "id": "Cylinder 1 · cast_head_LW-12416",
+      "label": "Cylinder 1 · cast head LW-12416",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cast_head_LW-12416."
+    },
+    {
+      "id": "Cylinder 1 · installed_base_seal_71481",
+      "label": "Cylinder 1 · installed base seal 71481",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · installed_base_seal_71481."
+    },
+    {
+      "id": "Cylinder 1 · pushrod_shroud_1_68987",
+      "label": "Cylinder 1 · pushrod shroud 1 68987",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · pushrod_shroud_1_68987."
+    },
+    {
+      "id": "Cylinder 1 · pushrod_shroud_2_68987",
+      "label": "Cylinder 1 · pushrod shroud 2 68987",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · pushrod_shroud_2_68987."
+    },
+    {
+      "id": "Cylinder 1 · spark_plug_insert_-1_66796",
+      "label": "Cylinder 1 · spark plug insert -1 66796",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · spark_plug_insert_-1_66796."
+    },
+    {
+      "id": "Cylinder 1 · spark_plug_insert_1_66796",
+      "label": "Cylinder 1 · spark plug insert 1 66796",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · spark_plug_insert_1_66796."
+    },
+    {
+      "id": "Cylinder 1 · intake_port_gasket",
+      "label": "Cylinder 1 · intake port gasket",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · intake_port_gasket."
+    },
+    {
+      "id": "Cylinder 1 · exhaust_port_gasket",
+      "label": "Cylinder 1 · exhaust port gasket",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · exhaust_port_gasket."
+    },
+    {
+      "id": "Cylinder 1 · exhaust_pad_stud_1",
+      "label": "Cylinder 1 · exhaust pad stud 1",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · exhaust_pad_stud_1."
+    },
+    {
+      "id": "Cylinder 1 · exhaust_pad_stud_2",
+      "label": "Cylinder 1 · exhaust pad stud 2",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · exhaust_pad_stud_2."
+    },
+    {
+      "id": "Cylinder 1 · rocker_oil_drain_elbow_MS20823-6D",
+      "label": "Cylinder 1 · rocker oil drain elbow MS20823-6D",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · rocker_oil_drain_elbow_MS20823-6D."
+    },
+    {
+      "id": "Cylinder 1 · rocker_cover_61247",
+      "label": "Cylinder 1 · rocker cover 61247",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · rocker_cover_61247."
+    },
+    {
+      "id": "Cylinder 1 · rocker_cover_gasket_75906",
+      "label": "Cylinder 1 · rocker cover gasket 75906",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · rocker_cover_gasket_75906."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_1_STD-1925",
+      "label": "Cylinder 1 · cover screw 1 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_1_STD-1925."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_2_STD-1925",
+      "label": "Cylinder 1 · cover screw 2 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_2_STD-1925."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_3_STD-1925",
+      "label": "Cylinder 1 · cover screw 3 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_3_STD-1925."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_4_STD-1925",
+      "label": "Cylinder 1 · cover screw 4 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_4_STD-1925."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_5_STD-1925",
+      "label": "Cylinder 1 · cover screw 5 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_5_STD-1925."
+    },
+    {
+      "id": "Cylinder 1 · cover_screw_6_STD-1925",
+      "label": "Cylinder 1 · cover screw 6 STD-1925",
+      "group": "cylinder-1",
+      "description": "Cylinder 1. Name in the model file: Cylinder 1 · cover_screw_6_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · nitrided_barrel",
+      "label": "Cylinder 2 · nitrided barrel",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · nitrided_barrel."
+    },
+    {
+      "id": "Cylinder 2 · cast_head_LW-12416",
+      "label": "Cylinder 2 · cast head LW-12416",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cast_head_LW-12416."
+    },
+    {
+      "id": "Cylinder 2 · installed_base_seal_71481",
+      "label": "Cylinder 2 · installed base seal 71481",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · installed_base_seal_71481."
+    },
+    {
+      "id": "Cylinder 2 · pushrod_shroud_1_68987",
+      "label": "Cylinder 2 · pushrod shroud 1 68987",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · pushrod_shroud_1_68987."
+    },
+    {
+      "id": "Cylinder 2 · pushrod_shroud_2_68987",
+      "label": "Cylinder 2 · pushrod shroud 2 68987",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · pushrod_shroud_2_68987."
+    },
+    {
+      "id": "Cylinder 2 · spark_plug_insert_-1_66796",
+      "label": "Cylinder 2 · spark plug insert -1 66796",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · spark_plug_insert_-1_66796."
+    },
+    {
+      "id": "Cylinder 2 · spark_plug_insert_1_66796",
+      "label": "Cylinder 2 · spark plug insert 1 66796",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · spark_plug_insert_1_66796."
+    },
+    {
+      "id": "Cylinder 2 · intake_port_gasket",
+      "label": "Cylinder 2 · intake port gasket",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · intake_port_gasket."
+    },
+    {
+      "id": "Cylinder 2 · exhaust_port_gasket",
+      "label": "Cylinder 2 · exhaust port gasket",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · exhaust_port_gasket."
+    },
+    {
+      "id": "Cylinder 2 · exhaust_pad_stud_1",
+      "label": "Cylinder 2 · exhaust pad stud 1",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · exhaust_pad_stud_1."
+    },
+    {
+      "id": "Cylinder 2 · exhaust_pad_stud_2",
+      "label": "Cylinder 2 · exhaust pad stud 2",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · exhaust_pad_stud_2."
+    },
+    {
+      "id": "Cylinder 2 · rocker_oil_drain_elbow_MS20823-6D",
+      "label": "Cylinder 2 · rocker oil drain elbow MS20823-6D",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · rocker_oil_drain_elbow_MS20823-6D."
+    },
+    {
+      "id": "Cylinder 2 · rocker_cover_61247",
+      "label": "Cylinder 2 · rocker cover 61247",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · rocker_cover_61247."
+    },
+    {
+      "id": "Cylinder 2 · rocker_cover_gasket_75906",
+      "label": "Cylinder 2 · rocker cover gasket 75906",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · rocker_cover_gasket_75906."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_1_STD-1925",
+      "label": "Cylinder 2 · cover screw 1 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_1_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_2_STD-1925",
+      "label": "Cylinder 2 · cover screw 2 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_2_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_3_STD-1925",
+      "label": "Cylinder 2 · cover screw 3 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_3_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_4_STD-1925",
+      "label": "Cylinder 2 · cover screw 4 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_4_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_5_STD-1925",
+      "label": "Cylinder 2 · cover screw 5 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_5_STD-1925."
+    },
+    {
+      "id": "Cylinder 2 · cover_screw_6_STD-1925",
+      "label": "Cylinder 2 · cover screw 6 STD-1925",
+      "group": "cylinder-2",
+      "description": "Cylinder 2. Name in the model file: Cylinder 2 · cover_screw_6_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · nitrided_barrel",
+      "label": "Cylinder 3 · nitrided barrel",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · nitrided_barrel."
+    },
+    {
+      "id": "Cylinder 3 · cast_head_LW-12416",
+      "label": "Cylinder 3 · cast head LW-12416",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cast_head_LW-12416."
+    },
+    {
+      "id": "Cylinder 3 · installed_base_seal_71481",
+      "label": "Cylinder 3 · installed base seal 71481",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · installed_base_seal_71481."
+    },
+    {
+      "id": "Cylinder 3 · pushrod_shroud_1_68987",
+      "label": "Cylinder 3 · pushrod shroud 1 68987",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · pushrod_shroud_1_68987."
+    },
+    {
+      "id": "Cylinder 3 · pushrod_shroud_2_68987",
+      "label": "Cylinder 3 · pushrod shroud 2 68987",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · pushrod_shroud_2_68987."
+    },
+    {
+      "id": "Cylinder 3 · spark_plug_insert_-1_66796",
+      "label": "Cylinder 3 · spark plug insert -1 66796",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · spark_plug_insert_-1_66796."
+    },
+    {
+      "id": "Cylinder 3 · spark_plug_insert_1_66796",
+      "label": "Cylinder 3 · spark plug insert 1 66796",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · spark_plug_insert_1_66796."
+    },
+    {
+      "id": "Cylinder 3 · intake_port_gasket",
+      "label": "Cylinder 3 · intake port gasket",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · intake_port_gasket."
+    },
+    {
+      "id": "Cylinder 3 · exhaust_port_gasket",
+      "label": "Cylinder 3 · exhaust port gasket",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · exhaust_port_gasket."
+    },
+    {
+      "id": "Cylinder 3 · exhaust_pad_stud_1",
+      "label": "Cylinder 3 · exhaust pad stud 1",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · exhaust_pad_stud_1."
+    },
+    {
+      "id": "Cylinder 3 · exhaust_pad_stud_2",
+      "label": "Cylinder 3 · exhaust pad stud 2",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · exhaust_pad_stud_2."
+    },
+    {
+      "id": "Cylinder 3 · rocker_oil_drain_elbow_MS20823-6D",
+      "label": "Cylinder 3 · rocker oil drain elbow MS20823-6D",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · rocker_oil_drain_elbow_MS20823-6D."
+    },
+    {
+      "id": "Cylinder 3 · rocker_cover_61247",
+      "label": "Cylinder 3 · rocker cover 61247",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · rocker_cover_61247."
+    },
+    {
+      "id": "Cylinder 3 · rocker_cover_gasket_75906",
+      "label": "Cylinder 3 · rocker cover gasket 75906",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · rocker_cover_gasket_75906."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_1_STD-1925",
+      "label": "Cylinder 3 · cover screw 1 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_1_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_2_STD-1925",
+      "label": "Cylinder 3 · cover screw 2 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_2_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_3_STD-1925",
+      "label": "Cylinder 3 · cover screw 3 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_3_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_4_STD-1925",
+      "label": "Cylinder 3 · cover screw 4 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_4_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_5_STD-1925",
+      "label": "Cylinder 3 · cover screw 5 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_5_STD-1925."
+    },
+    {
+      "id": "Cylinder 3 · cover_screw_6_STD-1925",
+      "label": "Cylinder 3 · cover screw 6 STD-1925",
+      "group": "cylinder-3",
+      "description": "Cylinder 3. Name in the model file: Cylinder 3 · cover_screw_6_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · nitrided_barrel",
+      "label": "Cylinder 4 · nitrided barrel",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · nitrided_barrel."
+    },
+    {
+      "id": "Cylinder 4 · cast_head_LW-12416",
+      "label": "Cylinder 4 · cast head LW-12416",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cast_head_LW-12416."
+    },
+    {
+      "id": "Cylinder 4 · installed_base_seal_71481",
+      "label": "Cylinder 4 · installed base seal 71481",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · installed_base_seal_71481."
+    },
+    {
+      "id": "Cylinder 4 · pushrod_shroud_1_68987",
+      "label": "Cylinder 4 · pushrod shroud 1 68987",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · pushrod_shroud_1_68987."
+    },
+    {
+      "id": "Cylinder 4 · pushrod_shroud_2_68987",
+      "label": "Cylinder 4 · pushrod shroud 2 68987",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · pushrod_shroud_2_68987."
+    },
+    {
+      "id": "Cylinder 4 · spark_plug_insert_-1_66796",
+      "label": "Cylinder 4 · spark plug insert -1 66796",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · spark_plug_insert_-1_66796."
+    },
+    {
+      "id": "Cylinder 4 · spark_plug_insert_1_66796",
+      "label": "Cylinder 4 · spark plug insert 1 66796",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · spark_plug_insert_1_66796."
+    },
+    {
+      "id": "Cylinder 4 · intake_port_gasket",
+      "label": "Cylinder 4 · intake port gasket",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · intake_port_gasket."
+    },
+    {
+      "id": "Cylinder 4 · exhaust_port_gasket",
+      "label": "Cylinder 4 · exhaust port gasket",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · exhaust_port_gasket."
+    },
+    {
+      "id": "Cylinder 4 · exhaust_pad_stud_1",
+      "label": "Cylinder 4 · exhaust pad stud 1",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · exhaust_pad_stud_1."
+    },
+    {
+      "id": "Cylinder 4 · exhaust_pad_stud_2",
+      "label": "Cylinder 4 · exhaust pad stud 2",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · exhaust_pad_stud_2."
+    },
+    {
+      "id": "Cylinder 4 · rocker_oil_drain_elbow_MS20823-6D",
+      "label": "Cylinder 4 · rocker oil drain elbow MS20823-6D",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · rocker_oil_drain_elbow_MS20823-6D."
+    },
+    {
+      "id": "Cylinder 4 · rocker_cover_61247",
+      "label": "Cylinder 4 · rocker cover 61247",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · rocker_cover_61247."
+    },
+    {
+      "id": "Cylinder 4 · rocker_cover_gasket_75906",
+      "label": "Cylinder 4 · rocker cover gasket 75906",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · rocker_cover_gasket_75906."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_1_STD-1925",
+      "label": "Cylinder 4 · cover screw 1 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_1_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_2_STD-1925",
+      "label": "Cylinder 4 · cover screw 2 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_2_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_3_STD-1925",
+      "label": "Cylinder 4 · cover screw 3 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_3_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_4_STD-1925",
+      "label": "Cylinder 4 · cover screw 4 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_4_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_5_STD-1925",
+      "label": "Cylinder 4 · cover screw 5 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_5_STD-1925."
+    },
+    {
+      "id": "Cylinder 4 · cover_screw_6_STD-1925",
+      "label": "Cylinder 4 · cover screw 6 STD-1925",
+      "group": "cylinder-4",
+      "description": "Cylinder 4. Name in the model file: Cylinder 4 · cover_screw_6_STD-1925."
+    },
+    {
+      "id": "74513_Oil_sump_casting",
+      "label": "74513 Oil sump casting",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 74513_Oil_sump_casting."
+    },
+    {
+      "id": "LW-13353_Oil_sump_gasket",
+      "label": "LW-13353 Oil sump gasket",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: LW-13353_Oil_sump_gasket."
+    },
+    {
+      "id": "69602_forward_port",
+      "label": "69602 forward port",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 69602_forward_port."
+    },
+    {
+      "id": "69602_forward_starboard",
+      "label": "69602 forward starboard",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 69602_forward_starboard."
+    },
+    {
+      "id": "69602_rear_port",
+      "label": "69602 rear port",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 69602_rear_port."
+    },
+    {
+      "id": "69602_rear_starboard",
+      "label": "69602 rear starboard",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 69602_rear_starboard."
+    },
+    {
+      "id": "70484_Oil_suction_screen_envelope",
+      "label": "70484 Oil suction screen envelope",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: 70484_Oil_suction_screen_envelope."
+    },
+    {
+      "id": "LW-12545_Suction_screen_plug",
+      "label": "LW-12545 Suction screen plug",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: LW-12545_Suction_screen_plug."
+    },
+    {
+      "id": "STD-111_Suction_screen_gasket",
+      "label": "STD-111 Suction screen gasket",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: STD-111_Suction_screen_gasket."
+    },
+    {
+      "id": "STD-551_Drain_+1",
+      "label": "STD-551 Drain +1",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: STD-551_Drain_+1."
+    },
+    {
+      "id": "STD-551_Drain_-1",
+      "label": "STD-551 Drain -1",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: STD-551_Drain_-1."
+    },
+    {
+      "id": "76112_Accessory_housing_casting",
+      "label": "76112 Accessory housing casting",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: 76112_Accessory_housing_casting."
+    },
+    {
+      "id": "73818_Accessory_housing_gasket",
+      "label": "73818 Accessory housing gasket",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: 73818_Accessory_housing_gasket."
+    },
+    {
+      "id": "78528_Oil_pump_body",
+      "label": "78528 Oil pump body",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: 78528_Oil_pump_body."
+    },
+    {
+      "id": "61174_Oil_pump_drive_shaft",
+      "label": "61174 Oil pump drive shaft",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: 61174_Oil_pump_drive_shaft."
+    },
+    {
+      "id": "Oil_pump_fastener_1",
+      "label": "Oil pump fastener 1",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: Oil_pump_fastener_1."
+    },
+    {
+      "id": "Oil_pump_fastener_2",
+      "label": "Oil pump fastener 2",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: Oil_pump_fastener_2."
+    },
+    {
+      "id": "Oil_pump_fastener_3",
+      "label": "Oil pump fastener 3",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: Oil_pump_fastener_3."
+    },
+    {
+      "id": "magneto_1_4373_pilot_adapter",
+      "label": "Magneto 1 4373 pilot adapter",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_pilot_adapter."
+    },
+    {
+      "id": "magneto_1_4373_main_frame",
+      "label": "Magneto 1 4373 main frame",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_main_frame."
+    },
+    {
+      "id": "magneto_1_4373_data_plate",
+      "label": "Magneto 1 4373 data plate",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_data_plate."
+    },
+    {
+      "id": "magneto_1_4373_p_lead_terminal",
+      "label": "Magneto 1 4373 p lead terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_p_lead_terminal."
+    },
+    {
+      "id": "magneto_1_4373_distributor_housing",
+      "label": "Magneto 1 4373 distributor housing",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_distributor_housing."
+    },
+    {
+      "id": "magneto_1_4373_cover_fastener_1",
+      "label": "Magneto 1 4373 cover fastener 1",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_cover_fastener_1."
+    },
+    {
+      "id": "magneto_1_4373_cover_fastener_2",
+      "label": "Magneto 1 4373 cover fastener 2",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_cover_fastener_2."
+    },
+    {
+      "id": "magneto_1_4373_cover_fastener_3",
+      "label": "Magneto 1 4373 cover fastener 3",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_1_4373_cover_fastener_3."
+    },
+    {
+      "id": "magneto_2_4373_pilot_adapter",
+      "label": "Magneto 2 4373 pilot adapter",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_pilot_adapter."
+    },
+    {
+      "id": "magneto_2_4373_main_frame",
+      "label": "Magneto 2 4373 main frame",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_main_frame."
+    },
+    {
+      "id": "magneto_2_4373_data_plate",
+      "label": "Magneto 2 4373 data plate",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_data_plate."
+    },
+    {
+      "id": "magneto_2_4373_p_lead_terminal",
+      "label": "Magneto 2 4373 p lead terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_p_lead_terminal."
+    },
+    {
+      "id": "magneto_2_4373_distributor_housing",
+      "label": "Magneto 2 4373 distributor housing",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_distributor_housing."
+    },
+    {
+      "id": "magneto_2_4373_cover_fastener_1",
+      "label": "Magneto 2 4373 cover fastener 1",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_cover_fastener_1."
+    },
+    {
+      "id": "magneto_2_4373_cover_fastener_2",
+      "label": "Magneto 2 4373 cover fastener 2",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_cover_fastener_2."
+    },
+    {
+      "id": "magneto_2_4373_cover_fastener_3",
+      "label": "Magneto 2 4373 cover fastener 3",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: magneto_2_4373_cover_fastener_3."
+    },
+    {
+      "id": "RSA_sump_transition_plate",
+      "label": "RSA sump transition plate",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: RSA_sump_transition_plate."
+    },
+    {
+      "id": "servo_2524145_12_air_throttle_body",
+      "label": "Servo 2524145 12 air throttle body",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_air_throttle_body."
+    },
+    {
+      "id": "servo_2524145_12_throttle_lever",
+      "label": "Servo 2524145 12 throttle lever",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_throttle_lever."
+    },
+    {
+      "id": "servo_2524145_12_manual_mixture_lever",
+      "label": "Servo 2524145 12 manual mixture lever",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_manual_mixture_lever."
+    },
+    {
+      "id": "servo_2524145_12_idle_linkage",
+      "label": "Servo 2524145 12 idle linkage",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_idle_linkage."
+    },
+    {
+      "id": "servo_2524145_12_air_regulator_housing",
+      "label": "Servo 2524145 12 air regulator housing",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_air_regulator_housing."
+    },
+    {
+      "id": "servo_2524145_12_fuel_regulator_housing",
+      "label": "Servo 2524145 12 fuel regulator housing",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_fuel_regulator_housing."
+    },
+    {
+      "id": "servo_2524145_12_fuel_cover",
+      "label": "Servo 2524145 12 fuel cover",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_fuel_cover."
+    },
+    {
+      "id": "servo_2524145_12_strainer_cast_boss_proxy",
+      "label": "Servo 2524145 12 strainer cast boss proxy",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_strainer_cast_boss_proxy."
+    },
+    {
+      "id": "servo_2524145_12_strainer_access_cap",
+      "label": "Servo 2524145 12 strainer access cap",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_strainer_access_cap."
+    },
+    {
+      "id": "servo_2524145_12_inlet_pressure_tap_plug",
+      "label": "Servo 2524145 12 inlet pressure tap plug",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_inlet_pressure_tap_plug."
+    },
+    {
+      "id": "servo_2524145_12_unmetered_fuel_inlet",
+      "label": "Servo 2524145 12 unmetered fuel inlet",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_unmetered_fuel_inlet."
+    },
+    {
+      "id": "servo_2524145_12_metered_fuel_outlet",
+      "label": "Servo 2524145 12 metered fuel outlet",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: servo_2524145_12_metered_fuel_outlet."
+    },
+    {
+      "id": "HiP_fuel_pump_transition",
+      "label": "HiP fuel pump transition",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: HiP_fuel_pump_transition."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_drive_housing_and_mounting_flange_1",
+      "label": "Fuel pump HiP reference drive housing and mounting flange 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_drive_housing_and_mounting_flange_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_vented_separator_ring_1",
+      "label": "Fuel pump HiP reference vented separator ring 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_vented_separator_ring_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_ribbed_fuel_chamber_with_port_bosses_1",
+      "label": "Fuel pump HiP reference ribbed fuel chamber with port bosses 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_ribbed_fuel_chamber_with_port_bosses_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_1",
+      "label": "Fuel pump HiP reference lower cover 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_1_1",
+      "label": "Fuel pump HiP reference cover screw 1 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_1_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_2_1",
+      "label": "Fuel pump HiP reference cover screw 2 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_2_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_3_1",
+      "label": "Fuel pump HiP reference cover screw 3 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_3_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_4_1",
+      "label": "Fuel pump HiP reference cover screw 4 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_4_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_5_1",
+      "label": "Fuel pump HiP reference cover screw 5 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_5_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_cover_screw_6_1",
+      "label": "Fuel pump HiP reference cover screw 6 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_cover_screw_6_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_1_1",
+      "label": "Fuel pump HiP reference lower cover screw 1 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_1_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_2_1",
+      "label": "Fuel pump HiP reference lower cover screw 2 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_2_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_3_1",
+      "label": "Fuel pump HiP reference lower cover screw 3 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_3_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_4_1",
+      "label": "Fuel pump HiP reference lower cover screw 4 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_4_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_5_1",
+      "label": "Fuel pump HiP reference lower cover screw 5 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_5_1."
+    },
+    {
+      "id": "fuel_pump_HiP_reference_lower_cover_screw_6_1",
+      "label": "Fuel pump HiP reference lower cover screw 6 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: fuel_pump_HiP_reference_lower_cover_screw_6_1."
+    },
+    {
+      "id": "2524232_2_draft_spine_bracket",
+      "label": "2524232 2 draft spine bracket",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: 2524232_2_draft_spine_bracket."
+    },
+    {
+      "id": "divider_2524232_2_divider_body_2524232_2",
+      "label": "Divider 2524232 2 divider body 2524232 2",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_divider_body_2524232_2."
+    },
+    {
+      "id": "divider_2524232_2_domed_cover",
+      "label": "Divider 2524232 2 domed cover",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_domed_cover."
+    },
+    {
+      "id": "divider_2524232_2_schematic_metered_inlet",
+      "label": "Divider 2524232 2 schematic metered inlet",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_schematic_metered_inlet."
+    },
+    {
+      "id": "divider_2524232_2_divider_outlet_1",
+      "label": "Divider 2524232 2 divider outlet 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_divider_outlet_1."
+    },
+    {
+      "id": "divider_2524232_2_divider_outlet_2",
+      "label": "Divider 2524232 2 divider outlet 2",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_divider_outlet_2."
+    },
+    {
+      "id": "divider_2524232_2_divider_outlet_3",
+      "label": "Divider 2524232 2 divider outlet 3",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_divider_outlet_3."
+    },
+    {
+      "id": "divider_2524232_2_divider_outlet_4",
+      "label": "Divider 2524232 2 divider outlet 4",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_divider_outlet_4."
+    },
+    {
+      "id": "divider_2524232_2_cap_screw_and_washer_1",
+      "label": "Divider 2524232 2 cap screw and washer 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cap_screw_and_washer_1."
+    },
+    {
+      "id": "divider_2524232_2_cap_screw_and_washer_2",
+      "label": "Divider 2524232 2 cap screw and washer 2",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cap_screw_and_washer_2."
+    },
+    {
+      "id": "divider_2524232_2_cap_screw_and_washer_3",
+      "label": "Divider 2524232 2 cap screw and washer 3",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cap_screw_and_washer_3."
+    },
+    {
+      "id": "divider_2524232_2_cap_screw_and_washer_4",
+      "label": "Divider 2524232 2 cap screw and washer 4",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cap_screw_and_washer_4."
+    },
+    {
+      "id": "divider_2524232_2_cover_safety_wire_1",
+      "label": "Divider 2524232 2 cover safety wire 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cover_safety_wire_1."
+    },
+    {
+      "id": "divider_2524232_2_cover_safety_wire_2",
+      "label": "Divider 2524232 2 cover safety wire 2",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cover_safety_wire_2."
+    },
+    {
+      "id": "divider_2524232_2_cover_safety_wire_3",
+      "label": "Divider 2524232 2 cover safety wire 3",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cover_safety_wire_3."
+    },
+    {
+      "id": "divider_2524232_2_cover_safety_wire_4",
+      "label": "Divider 2524232 2 cover safety wire 4",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: divider_2524232_2_cover_safety_wire_4."
+    },
+    {
+      "id": "F_6_3A_transition",
+      "label": "F 6 3A transition",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_transition."
+    },
+    {
+      "id": "F_6_3A_F_6_3A_governor_casting",
+      "label": "F 6 3A F 6 3A governor casting",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_F_6_3A_governor_casting."
+    },
+    {
+      "id": "F_6_3A_governor_axial_cover",
+      "label": "F 6 3A governor axial cover",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_governor_axial_cover."
+    },
+    {
+      "id": "F_6_3A_control_shaft",
+      "label": "F 6 3A control shaft",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_control_shaft."
+    },
+    {
+      "id": "F_6_3A_perforated_control_lever",
+      "label": "F 6 3A perforated control lever",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_perforated_control_lever."
+    },
+    {
+      "id": "F_6_3A_governor_cover_bolt_0",
+      "label": "F 6 3A governor cover bolt 0",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_governor_cover_bolt_0."
+    },
+    {
+      "id": "F_6_3A_governor_cover_bolt_90",
+      "label": "F 6 3A governor cover bolt 90",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_governor_cover_bolt_90."
+    },
+    {
+      "id": "F_6_3A_governor_cover_bolt_180",
+      "label": "F 6 3A governor cover bolt 180",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_governor_cover_bolt_180."
+    },
+    {
+      "id": "F_6_3A_governor_cover_bolt_270",
+      "label": "F 6 3A governor cover bolt 270",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_governor_cover_bolt_270."
+    },
+    {
+      "id": "F_6_3A_external_return_spring",
+      "label": "F 6 3A external return spring",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: F_6_3A_external_return_spring."
+    },
+    {
+      "id": "Airborne_211CC_transition",
+      "label": "Airborne 211CC transition",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: Airborne_211CC_transition."
+    },
+    {
+      "id": "Airborne_211CC_211CC_vacuum_pump_casting",
+      "label": "Airborne 211CC 211CC vacuum pump casting",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: Airborne_211CC_211CC_vacuum_pump_casting."
+    },
+    {
+      "id": "Airborne_211CC_vacuum_pump_rear_cover",
+      "label": "Airborne 211CC vacuum pump rear cover",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: Airborne_211CC_vacuum_pump_rear_cover."
+    },
+    {
+      "id": "Airborne_211CC_straight_vacuum_fitting_study",
+      "label": "Airborne 211CC straight vacuum fitting study",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: Airborne_211CC_straight_vacuum_fitting_study."
+    },
+    {
+      "id": "Airborne_211CC_elbow_vacuum_fitting_study",
+      "label": "Airborne 211CC elbow vacuum fitting study",
+      "group": "governor-vacuum",
+      "description": "Governor and vacuum pump. Name in the model file: Airborne_211CC_elbow_vacuum_fitting_study."
+    },
+    {
+      "id": "oil_filter_housing_transition",
+      "label": "Oil filter housing transition",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: oil_filter_housing_transition."
+    },
+    {
+      "id": "engine_oil_filter_77852_style_cast_adapter",
+      "label": "Engine oil filter 77852 style cast adapter",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_77852_style_cast_adapter."
+    },
+    {
+      "id": "engine_oil_filter_canister_base",
+      "label": "Engine oil filter canister base",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_canister_base."
+    },
+    {
+      "id": "engine_oil_filter_filter_base_seal",
+      "label": "Engine oil filter filter base seal",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_filter_base_seal."
+    },
+    {
+      "id": "engine_oil_filter_spin_on_canister",
+      "label": "Engine oil filter spin on canister",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_spin_on_canister."
+    },
+    {
+      "id": "engine_oil_filter_53E22144_thermostatic_valve",
+      "label": "Engine oil filter 53E22144 thermostatic valve",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_53E22144_thermostatic_valve."
+    },
+    {
+      "id": "engine_oil_filter_76510_valve_gasket",
+      "label": "Engine oil filter 76510 valve gasket",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_76510_valve_gasket."
+    },
+    {
+      "id": "engine_oil_filter_canister_wrench_nut",
+      "label": "Engine oil filter canister wrench nut",
+      "group": "sump",
+      "description": "Oil sump and filter. Name in the model file: engine_oil_filter_canister_wrench_nut."
+    },
+    {
+      "id": "74414_support_Type2_prop_flange",
+      "label": "74414 support Type2 prop flange",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: 74414_support_Type2_prop_flange."
+    },
+    {
+      "id": "72566_149_tooth_visual_ring",
+      "label": "72566 149 tooth visual ring",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: 72566_149_tooth_visual_ring."
+    },
+    {
+      "id": "MZ_6222_motor_envelope",
+      "label": "MZ 6222 motor envelope",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: MZ_6222_motor_envelope."
+    },
+    {
+      "id": "MZ_6222_retracted_pinion_envelope",
+      "label": "MZ 6222 retracted pinion envelope",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: MZ_6222_retracted_pinion_envelope."
+    },
+    {
+      "id": "MZ_6222_terminal_envelope",
+      "label": "MZ 6222 terminal envelope",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: MZ_6222_terminal_envelope."
+    },
+    {
+      "id": "MZ_6222_draft_mount_shoe",
+      "label": "MZ 6222 draft mount shoe",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: MZ_6222_draft_mount_shoe."
+    },
+    {
+      "id": "Delco_1101915_field_frame",
+      "label": "Delco 1101915 field frame",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_field_frame."
+    },
+    {
+      "id": "Delco_1101915_drive_end_frame",
+      "label": "Delco 1101915 drive end frame",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_drive_end_frame."
+    },
+    {
+      "id": "Delco_1101915_brush_end_frame",
+      "label": "Delco 1101915 brush end frame",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_brush_end_frame."
+    },
+    {
+      "id": "Delco_1101915_v_belt_pulley_study",
+      "label": "Delco 1101915 v belt pulley study",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_v_belt_pulley_study."
+    },
+    {
+      "id": "Delco_1101915_armature_shaft",
+      "label": "Delco 1101915 armature shaft",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_armature_shaft."
+    },
+    {
+      "id": "Delco_1101915_barrel_terminal_1_insulator",
+      "label": "Delco 1101915 barrel terminal 1 insulator",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_barrel_terminal_1_insulator."
+    },
+    {
+      "id": "Delco_1101915_barrel_terminal_1_stud",
+      "label": "Delco 1101915 barrel terminal 1 stud",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_barrel_terminal_1_stud."
+    },
+    {
+      "id": "Delco_1101915_barrel_terminal_2_insulator",
+      "label": "Delco 1101915 barrel terminal 2 insulator",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_barrel_terminal_2_insulator."
+    },
+    {
+      "id": "Delco_1101915_barrel_terminal_2_stud",
+      "label": "Delco 1101915 barrel terminal 2 stud",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_1101915_barrel_terminal_2_stud."
+    },
+    {
+      "id": "Delco_forward_bracket",
+      "label": "Delco forward bracket",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_forward_bracket."
+    },
+    {
+      "id": "Delco_aft_bracket",
+      "label": "Delco aft bracket",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: Delco_aft_bracket."
+    },
+    {
+      "id": "generator_belt_envelope",
+      "label": "Generator belt envelope",
+      "group": "starter-charging",
+      "description": "Starter and charging. Name in the model file: generator_belt_envelope."
+    },
+    {
+      "id": "REM38E_cyl_1_lower_shell",
+      "label": "REM38E cyl 1 lower shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_1_lower_shell."
+    },
+    {
+      "id": "REM38E_cyl_1_lower_terminal",
+      "label": "REM38E cyl 1 lower terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_1_lower_terminal."
+    },
+    {
+      "id": "REM38E_cyl_1_upper_shell",
+      "label": "REM38E cyl 1 upper shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_1_upper_shell."
+    },
+    {
+      "id": "REM38E_cyl_1_upper_terminal",
+      "label": "REM38E cyl 1 upper terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_1_upper_terminal."
+    },
+    {
+      "id": "REM38E_cyl_2_lower_shell",
+      "label": "REM38E cyl 2 lower shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_2_lower_shell."
+    },
+    {
+      "id": "REM38E_cyl_2_lower_terminal",
+      "label": "REM38E cyl 2 lower terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_2_lower_terminal."
+    },
+    {
+      "id": "REM38E_cyl_2_upper_shell",
+      "label": "REM38E cyl 2 upper shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_2_upper_shell."
+    },
+    {
+      "id": "REM38E_cyl_2_upper_terminal",
+      "label": "REM38E cyl 2 upper terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_2_upper_terminal."
+    },
+    {
+      "id": "REM38E_cyl_3_lower_shell",
+      "label": "REM38E cyl 3 lower shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_3_lower_shell."
+    },
+    {
+      "id": "REM38E_cyl_3_lower_terminal",
+      "label": "REM38E cyl 3 lower terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_3_lower_terminal."
+    },
+    {
+      "id": "REM38E_cyl_3_upper_shell",
+      "label": "REM38E cyl 3 upper shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_3_upper_shell."
+    },
+    {
+      "id": "REM38E_cyl_3_upper_terminal",
+      "label": "REM38E cyl 3 upper terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_3_upper_terminal."
+    },
+    {
+      "id": "REM38E_cyl_4_lower_shell",
+      "label": "REM38E cyl 4 lower shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_4_lower_shell."
+    },
+    {
+      "id": "REM38E_cyl_4_lower_terminal",
+      "label": "REM38E cyl 4 lower terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_4_lower_terminal."
+    },
+    {
+      "id": "REM38E_cyl_4_upper_shell",
+      "label": "REM38E cyl 4 upper shell",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_4_upper_shell."
+    },
+    {
+      "id": "REM38E_cyl_4_upper_terminal",
+      "label": "REM38E cyl 4 upper terminal",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: REM38E_cyl_4_upper_terminal."
+    },
+    {
+      "id": "breather_draft_elbow",
+      "label": "Breather draft elbow",
+      "group": "accessory-housing",
+      "description": "Accessory housing and oil pump. Name in the model file: breather_draft_elbow."
+    },
+    {
+      "id": "crankshaft_forging_75008",
+      "label": "Crankshaft forging 75008",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: crankshaft_forging_75008."
+    },
+    {
+      "id": "prop_bushing_A_72065-S",
+      "label": "Prop bushing A 72065-S",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_A_72065-S."
+    },
+    {
+      "id": "prop_bushing_B_72064-S",
+      "label": "Prop bushing B 72064-S (1 of 2)",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_B_72064-S."
+    },
+    {
+      "id": "prop_bushing_C_72063-S",
+      "label": "Prop bushing C 72063-S (1 of 3)",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_C_72063-S."
+    },
+    {
+      "id": "prop_bushing_C_72063-S.001",
+      "label": "Prop bushing C 72063-S (2 of 3)",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_C_72063-S.001."
+    },
+    {
+      "id": "prop_bushing_B_72064-S.001",
+      "label": "Prop bushing B 72064-S (2 of 2)",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_B_72064-S.001."
+    },
+    {
+      "id": "prop_bushing_C_72063-S.002",
+      "label": "Prop bushing C 72063-S (3 of 3)",
+      "group": "crankcase",
+      "description": "Crankcase and crankshaft. Name in the model file: prop_bushing_C_72063-S.002."
+    },
+    {
+      "id": "Induction_runner_cyl_1",
+      "label": "Induction runner cyl 1",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: Induction_runner_cyl_1."
+    },
+    {
+      "id": "Induction_runner_cyl_2",
+      "label": "Induction runner cyl 2",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: Induction_runner_cyl_2."
+    },
+    {
+      "id": "Induction_runner_cyl_3",
+      "label": "Induction runner cyl 3",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: Induction_runner_cyl_3."
+    },
+    {
+      "id": "Induction_runner_cyl_4",
+      "label": "Induction runner cyl 4",
+      "group": "fuel-induction",
+      "description": "Fuel and induction. Name in the model file: Induction_runner_cyl_4."
+    },
+    {
+      "id": "Ignition_lead_cyl_1_upper",
+      "label": "Ignition lead cyl 1 upper",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_1_upper."
+    },
+    {
+      "id": "Ignition_lead_cyl_2_upper",
+      "label": "Ignition lead cyl 2 upper",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_2_upper."
+    },
+    {
+      "id": "Ignition_lead_cyl_3_upper",
+      "label": "Ignition lead cyl 3 upper",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_3_upper."
+    },
+    {
+      "id": "Ignition_lead_cyl_4_upper",
+      "label": "Ignition lead cyl 4 upper",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_4_upper."
+    },
+    {
+      "id": "Ignition_lead_cyl_1_lower",
+      "label": "Ignition lead cyl 1 lower",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_1_lower."
+    },
+    {
+      "id": "Ignition_lead_cyl_2_lower",
+      "label": "Ignition lead cyl 2 lower",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_2_lower."
+    },
+    {
+      "id": "Ignition_lead_cyl_3_lower",
+      "label": "Ignition lead cyl 3 lower",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_3_lower."
+    },
+    {
+      "id": "Ignition_lead_cyl_4_lower",
+      "label": "Ignition lead cyl 4 lower",
+      "group": "ignition",
+      "description": "Ignition. Name in the model file: Ignition_lead_cyl_4_lower."
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 const registry=JSON.parse(fs.readFileSync(new URL('../src/data/models.json',import.meta.url),'utf8'));
 
@@ -31,6 +32,26 @@ for (const model of registry) {
   const claimsTour=model.capabilities.some(item=>item.kind==='tour');
   assert.equal(claimsTour,Array.isArray(model.hotspots)&&model.hotspots.length>0,`${model.id}: the guided-tour icon must match its hotspots`);
   if (claimsTour) assert.match(model.capabilities.find(item=>item.kind==='tour').note,new RegExp(`^${model.hotspots.length} `),`${model.id}: the tour note counts the real hotspots`);
+}
+
+// A static model can claim `parts` only with a catalogue of tappable parts, generated from its file (scripts/build_part_catalogue.mjs);
+// the catalogue is pinned to the file by hash and to the registry by the ?v= token, and the note on the icon counts its real parts.
+for (const model of registry) {
+  const claimsParts=model.capabilities.some(item=>item.kind==='parts');
+  if (model.partCatalogueUrl) {
+    assert.equal(model.adapter,'static-gltf',`${model.id}: only a static model carries a part catalogue (the other adapters have contracts)`);
+    assert.ok(claimsParts,`${model.id}: a model with a part catalogue claims the parts icon`);
+  } else if (model.adapter==='static-gltf') {
+    assert.ok(!claimsParts,`${model.id}: a static model claims "parts" only with a partCatalogueUrl`);
+  }
+  if (!model.partCatalogueUrl) continue;
+  const match=/^\.\/([a-z0-9-]+-parts\.json)\?v=([0-9a-f]{12})$/.exec(model.partCatalogueUrl);
+  assert.ok(match,`${model.id}: partCatalogueUrl is ./<name>-parts.json?v=<12 hex digits>`);
+  const text=fs.readFileSync(new URL(`../web/${match[1]}`,import.meta.url),'utf8');
+  assert.equal(crypto.createHash('sha256').update(text).digest('hex').slice(0,12),match[2],`${model.id}: the ?v= token must be the catalogue's hash (node scripts/build_part_catalogue.mjs rewrites it)`);
+  const catalogue=JSON.parse(text);
+  assert.equal(catalogue.model,model.id,`${model.id}: the catalogue names its own model`);
+  assert.equal(catalogue.parts.length,Number(/^(\d+) named parts$/.exec(model.capabilities.find(item=>item.kind==='parts').note)?.[1]),`${model.id}: the parts note counts the catalogue`);
 }
 
 const cylinder=registry.find(model=>model.id==='cylinder');

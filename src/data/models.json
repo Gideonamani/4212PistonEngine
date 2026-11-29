@@ -509,15 +509,21 @@
     "headerLabel": "LYCOMING \u00b7 IO-320-B1A",
     "adapter": "static-gltf",
     "summary": "Fuel-injected Lycoming IO-320-B1A engine study with installed accessories and visible routing.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "239 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
+    "partCatalogueUrl": "./lycoming-io320-b1a-parts.json?v=509abc05abd9",
     "sources": [
       {
-        "localUrl": "./lycoming-io320-b1a.glb.gz?v=3ba8085b0b3b",
+        "localUrl": "./lycoming-io320-b1a.glb.gz?v=953ac9586c57",
         "compressed": true,
-        "transferBytes": 13452592,
-        "decodedBytes": 27368324,
-        "driveId": "1Eth-TQnqMN2dBiP-5bXYXBh1voStPggR"
+        "transferBytes": 5772068,
+        "decodedBytes": 9438760,
+        "driveId": "1oGTYHoQetCwEOPDCFHWcX2RMlwsyE58T"
       }
     ]
   },
@@ -528,15 +534,21 @@
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
     "adapter": "static-gltf",
     "summary": "Carbureted Lycoming O-320-D2J engine study with its induction sump, carburetor and variant accessories.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "157 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
+    "partCatalogueUrl": "./lycoming-o320-d2j-parts.json?v=05c0ce01d7f1",
     "sources": [
       {
-        "localUrl": "./lycoming-o320-d2j.glb.gz?v=abb502e62cf0",
+        "localUrl": "./lycoming-o320-d2j.glb.gz?v=f3a06ba68b59",
         "compressed": true,
-        "transferBytes": 11289021,
-        "decodedBytes": 22658728,
-        "driveId": "1lDDZsYE3lH3sRI2UUMHZMOL0G1D8u6bC"
+        "transferBytes": 4826563,
+        "decodedBytes": 7853992,
+        "driveId": "1uqpSNBQjejcrCBwmTuIiqo9MdAkyQlYG"
       }
     ]
   },
@@ -547,8 +559,14 @@
     "headerLabel": "BENDIX \u00b7 S-20 MAGNETO",
     "adapter": "static-gltf",
     "summary": "Static cutaway of the Bendix S-20 aircraft magneto, reconstructed from the manual; no motion is shown.",
-    "capabilities": [],
+    "capabilities": [
+      {
+        "kind": "parts",
+        "note": "83 named parts"
+      }
+    ],
     "previewUrl": "./model-previews/bendix-s20-magneto.webp",
+    "partCatalogueUrl": "./bendix-s20-magneto-parts.json?v=e3a0d42dbc95",
     "sources": [
       {
         "localUrl": "./bendix-s20-cutaway.glb.gz?v=34981e0d27d3",
