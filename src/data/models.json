@@ -507,50 +507,66 @@
     "label": "Lycoming IO-320-B1A engine",
     "shortLabel": "IO-320-B1A",
     "headerLabel": "LYCOMING \u00b7 IO-320-B1A",
-    "adapter": "static-gltf",
-    "summary": "Fuel-injected Lycoming IO-320-B1A engine study with installed accessories and visible routing.",
+    "adapter": "animated-study",
+    "summary": "Reconstructed Lycoming IO-320-B1A with operating internals, an exploded view and system flow. Timing is illustrative.",
     "capabilities": [
       {
+        "kind": "animated",
+        "note": "6 saved motions"
+      },
+      {
+        "kind": "exploded",
+        "note": "Exploded view (illustrative)"
+      },
+      {
         "kind": "parts",
-        "note": "239 named parts"
+        "note": "305 named parts"
       }
     ],
     "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
-    "partCatalogueUrl": "./lycoming-io320-b1a-parts.json?v=509abc05abd9",
     "sources": [
       {
-        "localUrl": "./lycoming-io320-b1a.glb.gz?v=953ac9586c57",
+        "localUrl": "./lycoming-io320-b1a-operating-internals.glb.gz?v=08db6cc22926",
         "compressed": true,
-        "transferBytes": 5772068,
-        "decodedBytes": 9438760,
-        "driveId": "1oGTYHoQetCwEOPDCFHWcX2RMlwsyE58T"
+        "transferBytes": 7720135,
+        "decodedBytes": 12727280,
+        "driveId": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw"
       }
-    ]
+    ],
+    "contractUrl": "./lycoming-io320-b1a-contract.json?v=08db6cc22926"
   },
   {
     "id": "lycoming-o320-d2j",
     "label": "Lycoming O-320-D2J engine",
     "shortLabel": "O-320-D2J",
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
-    "adapter": "static-gltf",
-    "summary": "Carbureted Lycoming O-320-D2J engine study with its induction sump, carburetor and variant accessories.",
+    "adapter": "animated-study",
+    "summary": "Reconstructed Lycoming O-320-D2J. Its internals reuse the IO-320 design; timing and separation are illustrative.",
     "capabilities": [
       {
+        "kind": "animated",
+        "note": "6 saved motions"
+      },
+      {
+        "kind": "exploded",
+        "note": "Exploded view (illustrative)"
+      },
+      {
         "kind": "parts",
-        "note": "157 named parts"
+        "note": "223 named parts"
       }
     ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
-    "partCatalogueUrl": "./lycoming-o320-d2j-parts.json?v=05c0ce01d7f1",
     "sources": [
       {
-        "localUrl": "./lycoming-o320-d2j.glb.gz?v=f3a06ba68b59",
+        "localUrl": "./lycoming-o320-d2j-operating-internals.glb.gz?v=c005919ca29a",
         "compressed": true,
-        "transferBytes": 4826563,
-        "decodedBytes": 7853992,
-        "driveId": "1uqpSNBQjejcrCBwmTuIiqo9MdAkyQlYG"
+        "transferBytes": 6861423,
+        "decodedBytes": 11196896,
+        "driveId": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8"
       }
-    ]
+    ],
+    "contractUrl": "./lycoming-o320-d2j-contract.json?v=c005919ca29a"
   },
   {
     "id": "bendix-s20-magneto",

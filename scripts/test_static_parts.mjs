@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
 import zlib from 'node:zlib';
-import { RULES, catalogueFor } from './build_part_catalogue.mjs';
+import { RULES, catalogueFor, inputFile } from './build_part_catalogue.mjs';
 import { STATIC_PARTS_SCHEMA, buildCatalogue, catalogueProblems, humanLabel, meshNodeNames } from '../src/viewer/core/static-parts.mjs';
 
 // A static model's part catalogue: how a learner-readable list of parts is read off the node names of a GLB, and how a catalogue that no
@@ -63,16 +63,17 @@ test('a catalogue that no longer matches its model, or is malformed, is reported
 });
 
 function decodedGlb(model) {
-  const source = model.sources[0];
-  const file = new URL(`../web/${source.localUrl.replace(/^\.\//, '').split('?')[0]}`, import.meta.url);
+  const { name, compressed } = inputFile(model);
+  const file = new URL(`../web/${name}`, import.meta.url);
   if (!fs.existsSync(file)) return undefined;
   const bytes = fs.readFileSync(file);
-  return source.compressed ? zlib.gunzipSync(bytes) : bytes;
+  return compressed ? zlib.gunzipSync(bytes) : bytes;
 }
 
-for (const model of registry.filter((entry) => entry.partCatalogueUrl)) {
+// Every catalogue the rules produce: the static S-20 (registered) and the two engines (no longer static in the app, but the input of the
+// Lycoming baker, which refuses a catalogue whose hash is not the static GLB's).
+for (const model of registry.filter((entry) => entry.id in RULES)) {
   test(`${model.id}: the committed catalogue is what its model file gives, and every group and label is sound`, () => {
-    assert.ok(model.id in RULES, 'the catalogue rules live in scripts/build_part_catalogue.mjs');
     const committed = JSON.parse(fs.readFileSync(new URL(`../web/${model.id}-parts.json`, import.meta.url), 'utf8'));
     assert.deepEqual(catalogueProblems(committed, undefined), []);
     const labels = committed.parts.map((part) => part.label);
@@ -84,6 +85,11 @@ for (const model of registry.filter((entry) => entry.partCatalogueUrl)) {
   });
 }
 
-test('the three Lycoming and Bendix models carry a catalogue', () => {
-  assert.deepEqual(registry.filter((model) => model.partCatalogueUrl).map((model) => model.id), ['lycoming-io320-b1a', 'lycoming-o320-d2j', 'bendix-s20-magneto']);
+test('only the S-20 is a registered static model with a catalogue; the two engines are baker inputs', () => {
+  assert.deepEqual(registry.filter((model) => model.partCatalogueUrl).map((model) => model.id), ['bendix-s20-magneto']);
+  assert.deepEqual(Object.keys(RULES).sort(), ['bendix-s20-magneto', 'lycoming-io320-b1a', 'lycoming-o320-d2j']);
+  for (const id of ['lycoming-io320-b1a', 'lycoming-o320-d2j']) {
+    assert.equal(RULES[id].registered, false, `${id} is baked into an animated study now`);
+    assert.equal(registry.find((model) => model.id === id).adapter, 'animated-study');
+  }
 });

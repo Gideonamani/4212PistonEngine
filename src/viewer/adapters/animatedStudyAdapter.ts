@@ -54,6 +54,18 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
   const componentsById = new Map<string, any>(components.map((part: any) => [part.id, part]));
   if (meshes.length !== components.length || meshes.some(mesh => !componentsById.has(mesh.userData.partId))) throw Error('Mechanism components do not match the contract.');
   const clips = new Map(loaded.gltf.animations.map(clip => [clip.name, clip]));
+  const motionHelpers: THREE.Mesh[] = [];
+  root.traverse(object => {
+    if (!(object instanceof THREE.Mesh) || typeof object.userData.motion_helper !== 'string') return;
+    object.visible = false;
+    object.renderOrder = OVER_GHOST_ORDER + 1;
+    // Keep schematic system cues legible through the surrounding castings.
+    for (const material of meshMaterials(object)) {
+      material.depthTest = false;
+      material.depthWrite = false;
+    }
+    motionHelpers.push(object);
+  });
   // Per-model orientation: a contract's optional `display` block turns the model and sets the camera direction used to frame it.
   // Models without it keep the file's own orientation and the default framing.
   const display = contract.display || {};
@@ -186,6 +198,7 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
     return effectiveFocusMode(focusMode, meshes.filter((mesh) => focus.has(mesh.userData.partId)), meshes.filter((mesh) => !focus.has(mesh.userData.partId) && (!isolation || isolation.has(mesh.userData.partId)) && motionVisible(mesh.userData.partId) && !hidden.has(mesh.userData.partId)), section.cut());
   };
   const applyAppearance = () => {
+    for (const helper of motionHelpers) helper.visible = !isolation && helper.userData.motion_helper === active?.id;
     // Refined anodized/metallic aircraft-hardware palette for accessory drives (replaces flat pastel blocks).
     const pathColors: Record<string, string> = { housing: '#5d6b78', core: '#94a3b2', fuel: '#b88339', 'magneto-left': '#2d8a7a', 'magneto-right': '#2d8a7a', 'oil-tach': '#3d72a8', starter: '#8f5978', alternator: '#b39b4c', vacuum: '#6d5c94', governor: '#3a868c' };
     // A selected power path ghosts every part outside it; otherwise a lesson step's spotlight is drawn as its focus mode says.

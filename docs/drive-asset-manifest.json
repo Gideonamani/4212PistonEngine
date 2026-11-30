@@ -146,10 +146,22 @@
       "sha256": "953ac9586c57a4d791d6b59912aef2abde4ddebd5a15ef33de76a9c8caff8f39"
     },
     {
+      "path": "web/lycoming-io320-b1a-operating-internals.glb.gz",
+      "drive_id": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw",
+      "bytes": 7720135,
+      "sha256": "0827dadf849ff6dadf2a0c792529d81523be8409f52e4b1d711a6789986b2831"
+    },
+    {
       "path": "web/lycoming-o320-d2j.glb.gz",
       "drive_id": "1uqpSNBQjejcrCBwmTuIiqo9MdAkyQlYG",
       "bytes": 4826563,
       "sha256": "f3a06ba68b59461206b539ea1c9caa8c61515a06b9225be8b0d70ee94484df30"
+    },
+    {
+      "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
+      "drive_id": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8",
+      "bytes": 6861423,
+      "sha256": "f8bc3a8e79cd39394938deb18ea786d6cc959508638ec49b9e920e3a419aebe3"
     },
     {
       "path": "web/bendix-s20-cutaway.glb.gz",
