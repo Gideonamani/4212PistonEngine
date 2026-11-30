@@ -4,7 +4,8 @@ import { appReady, expect, onlyIn, test } from './fixtures';
 
 // The two Lycoming engines are baked studies: one GLB with its animation clips inside and a contract that lists them (scripts/bake_web_motion.py in
 // lycoming-io320-ttc). Each test opens the engine, walks every motion the contract declares through the Motion tab's pager, checks that the exploded
-// view really spreads the model, and taps a part to have it named. Software drawing makes each engine a slow test, so they run on two sizes only.
+// view really spreads the model, taps a part to have it named, and turns on the cycle overlay. Software drawing makes each engine a slow test, so
+// they run on two sizes only.
 
 onlyIn('phone-390', 'tablet-768');
 test.describe.configure({ timeout: 300_000 });
@@ -41,7 +42,7 @@ async function changed(page: Page, before: Buffer, after: Buffer) {
 }
 
 for (const id of ENGINES) {
-  test(`${id}: every baked motion is offered, the exploded view spreads the model, and a tap names a part`, async ({ page, problems }) => {
+  test(`${id}: every baked motion is offered, the exploded view spreads the model, a tap names a part, and the cycle overlay fires 1-3-2-4`, async ({ page, problems }) => {
     const contract = contractOf(id);
     await page.goto('/#/explore');
     await appReady(page);
@@ -93,6 +94,20 @@ for (const id of ENGINES) {
     const labels = contract.parts.map((part) => part.label);
     const named = await card.getAttribute('aria-label');
     expect(labels.some((label) => named?.includes(label)), `"${named}" is a part of the contract`).toBe(true);
+    await card.getByRole('button', { name: 'Close component details' }).click();
+
+    // The operating motion offers the cycle overlay. Its firing strip runs in the order the baked clip fires, and at the clip's 0 % cylinder 1
+    // is at firing TDC, as the clip shows it (scripts/test_cycle_timing.mjs measures the clip itself). The pane's own slider is cylinder 1's
+    // angle in its cycle, so 0° there is its intake TDC.
+    for (let step = exploded; step > 0; step -= 1) await previous.click();
+    await expect(panel.getByText(whole(contract.motions[0].label)).first()).toBeVisible();
+    await progress.fill('0');
+    await panel.getByRole('checkbox', { name: 'Multi-cylinder airflow, firing order and Otto cycle' }).click();
+    const strip = page.getByRole('radiogroup', { name: 'Firing order cylinder selector' });
+    await expect(strip.getByRole('radio')).toHaveText(['1', '3', '2', '4']);
+    await expect(strip.getByRole('radio').first()).toHaveAttribute('title', 'Cyl 1: power (360°)');
+    await page.getByRole('slider', { name: 'Crank angle' }).fill('0');
+    await expect(strip.getByRole('radio').first()).toHaveAttribute('title', 'Cyl 1: intake (0°)');
     problems.assertNone();
   });
 }
