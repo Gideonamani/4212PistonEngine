@@ -508,6 +508,7 @@
     "shortLabel": "IO-320-B1A",
     "headerLabel": "LYCOMING \u00b7 IO-320-B1A",
     "adapter": "animated-study",
+    "defaultAppearance": "toy",
     "summary": "Reconstructed Lycoming IO-320-B1A with operating internals, an exploded view and system flow. Timing is illustrative.",
     "capabilities": [
       {
@@ -541,6 +542,7 @@
     "shortLabel": "O-320-D2J",
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
     "adapter": "animated-study",
+    "defaultAppearance": "toy",
     "summary": "Reconstructed Lycoming O-320-D2J. Its internals reuse the IO-320 design; timing and separation are illustrative.",
     "capabilities": [
       {

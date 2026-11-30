@@ -3,8 +3,11 @@ import type { AppearanceMode, ViewerFeatures, ViewerSnapshot } from '../types';
 import { useCentreOnSelect } from '../explorePreferences';
 import type { PanelHost } from './panels';
 
+const MODE_LABELS: Record<AppearanceMode, string> = { inspection: 'Inspection colours', cad: 'Original CAD colours', toy: 'Toy plastic' };
+const DEFAULT_MODES: AppearanceMode[] = ['inspection', 'cad'];
+
 /**
- * How the model is shown: the inspection colours of the study or the colours of the original CAD and, in Explore, whether selecting a
+ * How the model is shown: the inspection colours of the study, the colours of the original CAD or, where the model offers it, a matte toy-plastic kit and, in Explore, whether selecting a
  * part brings it to the middle of the view or leaves the camera where the learner put it.
  */
 export function LookPanel({ features, snapshot, host = 'lesson' }: { features: ViewerFeatures; snapshot: ViewerSnapshot; host?: PanelHost }) {
@@ -14,7 +17,7 @@ export function LookPanel({ features, snapshot, host = 'lesson' }: { features: V
   return <div className="space-y-4">
     {appearance && <div className="space-y-2">
       <label htmlFor="viewer-colour-treatment" className="block text-xs font-semibold tracking-wider text-slate-400">COLOUR TREATMENT</label>
-      <select id="viewer-colour-treatment" value={snapshot.appearance || 'inspection'} onChange={(event) => appearance.setMode(event.target.value as AppearanceMode)} className="min-h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 px-3 text-xs text-slate-200 outline-none transition-colors focus:border-teal-400 focus-visible:ring-2 focus-visible:ring-teal-300"><option value="inspection">Inspection colours</option><option value="cad">Original CAD colours</option></select>
+      <select id="viewer-colour-treatment" value={snapshot.appearance || 'inspection'} onChange={(event) => appearance.setMode(event.target.value as AppearanceMode)} className="min-h-11 w-full rounded-xl border border-white/10 bg-slate-950/60 px-3 text-xs text-slate-200 outline-none transition-colors focus:border-teal-400 focus-visible:ring-2 focus-visible:ring-teal-300">{(appearance.modes ?? DEFAULT_MODES).map((mode) => <option key={mode} value={mode}>{MODE_LABELS[mode]}</option>)}</select>
     </div>}
     {camera && <div className="space-y-2">
       <span className="block text-xs font-semibold tracking-wider text-slate-400">CAMERA</span>

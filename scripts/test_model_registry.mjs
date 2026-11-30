@@ -146,9 +146,11 @@ assert.ok(config.drive_api_key,'the restricted Drive browser key must be configu
 // and the historical reconstructions keep the colours of their materials (steel, cast iron, bronze, copper) instead of group colours.
 for (const model of registry) {
   if (!('defaultAppearance' in model)) continue;
-  assert.ok(['inspection','cad'].includes(model.defaultAppearance),`${model.id}: defaultAppearance is inspection or cad`);
+  assert.ok(['inspection','cad','toy'].includes(model.defaultAppearance),`${model.id}: defaultAppearance is inspection, cad or toy`);
   assert.equal(model.adapter,'animated-study',`${model.id}: only an animated study reads defaultAppearance`);
 }
 assert.deepEqual(registry.filter(model=>model.defaultAppearance==='cad').map(model=>model.id),['wright-1903-reconstruction','langley-manly-balzer-1903','gnome-monosoupape-1913','merlin-iii-operating-study-4']);
+// The two baked Lycoming engines open as the matte plastic kit of their master exports (src/viewer/core/toy-colours.mjs).
+assert.deepEqual(registry.filter(model=>model.defaultAppearance==='toy').map(model=>model.id),['lycoming-io320-b1a','lycoming-o320-d2j']);
 
 console.log('unified 3D model registry is valid');
