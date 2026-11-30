@@ -354,7 +354,7 @@ export function indexStudyParts(root) {
   const meshes = [];
   const partsById = new Map();
   root.traverse((object) => {
-    if (!object.isMesh) return;
+    if (!object.isMesh || typeof object.userData?.motion_helper === 'string') return;
     let node = object;
     let id = object.userData?.partId || object.userData?.cad_part_id;
     while (node && !id) {
