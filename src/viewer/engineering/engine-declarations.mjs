@@ -118,4 +118,35 @@ export const ENGINE_DECLARATIONS = {
     // bores from above.
     ghost: { ids: [], perCylinder: ['Sleeve{id}', 'ValveBox{id}'], groups: ['crankcase', 'cover', 'cylinders', 'valve_boxes', 'induction'] },
   },
+
+  'lycoming-io320-b1a': lycomingFour('Lycoming IO-320-B1A · 4-cyl opposed'),
+  'lycoming-o320-d2j': lycomingFour('Lycoming O-320-D2J · 4-cyl opposed'),
 };
+
+/**
+ * The two Lycoming four-cylinder engines baked in lycoming-io320-ttc. The O-320-D2J's internals reuse the IO-320 design, so both carry the
+ * same part names. Cylinder 1's phase is measured from the baked operating clip, not assumed: at 0 % cylinder 1 is at firing TDC with both
+ * valves shut, and the firing TDCs fall at 0°, 180°, 360° and 540° for cylinders 1, 3, 2 and 4. scripts/test_cycle_timing.mjs measures the
+ * clip again, so a re-bake that moves the timing fails a test instead of drawing the wrong stroke.
+ */
+function lycomingFour(engineLabel) {
+  return {
+    engineLabel,
+    firingOrder: ['1', '3', '2', '4'],
+    firingOrderBasis: 'measured in the baked operating clip; Lycoming four-cylinder order 1-3-2-4',
+    cyl1StartOttoDeg: 360,
+    cylinders: ids(4),
+    parts: {
+      piston: 'cyl-{n}-piston',
+      barrel: 'Cylinder {n} · nitrided_barrel',
+      head: 'Cylinder {n} · cast_head_LW-12416',
+      intakeValve: 'cyl-{n}-intake-valve',
+      exhaustValve: 'cyl-{n}-exhaust-valve',
+    },
+    crank: 'crankshaft_forging_75008',
+    ghost: {
+      ids: ['Crankcase_Right_Half_72082', 'Crankcase_Left_Half_72081'],
+      perCylinder: ['Cylinder {n} · nitrided_barrel', 'Cylinder {n} · cast_head_LW-12416'],
+    },
+  };
+}

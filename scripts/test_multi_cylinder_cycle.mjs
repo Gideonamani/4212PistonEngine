@@ -16,6 +16,8 @@ const ENGINES = [
   { id: 'gnome-monosoupape-1913', contract: 'web/gnome-monosoupape-1913-contract.json', count: 9, firstId: '1', firstStrokeAt0: 'power' },
   { id: 'langley-manly-balzer-1903', contract: 'web/langley-manly-balzer-1903-contract.json', count: 5, firstId: '1', firstStrokeAt0: 'intake' },
   { id: 'wright-1903-reconstruction', contract: 'web/wright-1903-reconstruction-contract.json', count: 4, firstId: '1', firstStrokeAt0: 'power' },
+  { id: 'lycoming-io320-b1a', contract: 'web/lycoming-io320-b1a-contract.json', count: 4, firstId: '1', firstStrokeAt0: 'power' },
+  { id: 'lycoming-o320-d2j', contract: 'web/lycoming-o320-d2j-contract.json', count: 4, firstId: '1', firstStrokeAt0: 'power' },
 ];
 
 test('every multi-cylinder engine spec references only real part IDs in its published contract', () => {
