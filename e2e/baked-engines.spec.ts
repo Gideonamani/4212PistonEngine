@@ -3,9 +3,9 @@ import type { Locator, Page } from '@playwright/test';
 import { appReady, expect, onlyIn, test } from './fixtures';
 
 // The two Lycoming engines are baked studies: one GLB with its animation clips inside and a contract that lists them (scripts/bake_web_motion.py in
-// lycoming-io320-ttc). Each test opens the engine, walks every motion the contract declares through the Motion tab's pager, checks that the exploded
-// view really spreads the model, taps a part to have it named, and turns on the cycle overlay. Software drawing makes each engine a slow test, so
-// they run on two sizes only.
+// lycoming-io320-ttc). Each test opens the engine, checks it opens in Toy plastic, walks every motion the contract declares through the Motion tab's
+// pager, checks that the exploded view really spreads the model, taps a part to have it named, and turns on the cycle overlay. Software drawing makes
+// each engine a slow test, so they run on two sizes only.
 
 onlyIn('phone-390', 'tablet-768');
 test.describe.configure({ timeout: 300_000 });
@@ -42,7 +42,7 @@ async function changed(page: Page, before: Buffer, after: Buffer) {
 }
 
 for (const id of ENGINES) {
-  test(`${id}: every baked motion is offered, the exploded view spreads the model, a tap names a part, and the cycle overlay fires 1-3-2-4`, async ({ page, problems }) => {
+  test(`${id}: every baked motion is offered, the exploded view spreads the model, a tap names a part, the cycle overlay fires 1-3-2-4, and it opens as the toy kit`, async ({ page, problems }) => {
     const contract = contractOf(id);
     await page.goto('/#/explore');
     await appReady(page);
@@ -50,6 +50,21 @@ for (const id of ENGINES) {
     const panel = page.getByRole('complementary', { name: 'Explore controls' });
     await expect(panel).toBeVisible({ timeout: 150_000 });
     await expect(page.getByRole('region', { name: /Interactive 3D model of/ }).getByRole('status')).toHaveCount(0, { timeout: 150_000 });
+
+    // The engine opens as the matte plastic kit of its master exports (src/viewer/core/toy-colours.mjs); the Look tab also offers the other two
+    // colour treatments, and switching to one plainly repaints the model.
+    const canvas = page.locator('canvas').first();
+    await panel.getByRole('tab', { name: /^Look/ }).click();
+    const treatment = panel.getByLabel('Colour treatment');
+    await expect(treatment).toHaveValue('toy');
+    await expect(treatment.locator('option')).toHaveText(['Inspection colours', 'Original CAD colours', 'Toy plastic']);
+    await page.waitForTimeout(1000);
+    const toy = await canvas.screenshot();
+    await treatment.selectOption('inspection');
+    await page.waitForTimeout(1500);
+    const inspection = await canvas.screenshot();
+    expect(await changed(page, toy, inspection), 'Inspection colours repaint the toy kit').toBeGreaterThan(0.01);
+    await treatment.selectOption('toy');
     await panel.getByRole('tab', { name: /^Motion/ }).click();
 
     // The pager walks the contract's motions in order, and each page is headed by that motion's label.
@@ -65,7 +80,6 @@ for (const id of ENGINES) {
     const previous = panel.getByRole('button', { name: 'Previous animation' });
     for (let step = contract.motions.length - 1; step > exploded; step -= 1) await previous.click();
     const progress = panel.getByRole('slider', { name: 'Motion progress' });
-    const canvas = page.locator('canvas').first();
     await progress.fill('0');
     await page.waitForTimeout(1500);
     const assembled = await canvas.screenshot();

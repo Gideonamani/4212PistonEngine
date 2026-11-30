@@ -9,7 +9,7 @@ export type SectionAxis = 'x' | 'y' | 'z';
  * default 0.5) is where the plane sits across the model along that normal, 0.5 being the middle. See web/schema/content-schema.mjs.
  */
 export type SectionPlaneSpec = { label: string; normal: [number, number, number]; offset?: number };
-export type AppearanceMode = 'inspection' | 'cad';
+export type AppearanceMode = 'inspection' | 'cad' | 'toy';
 /** How a spotlight (a step's focusParts) draws attention: colour the parts, x-ray the rest, or isolate the parts. See core/focus-style.mjs. */
 export type FocusMode = 'highlight' | 'xray' | 'isolate';
 
@@ -189,6 +189,8 @@ export type ViewerFeatures = {
     useRecommended: () => void;
   };
   appearance?: {
+    /** The colour treatments this model offers, in the order the Look tab lists them; without it, Inspection colours and Original CAD colours. */
+    modes?: AppearanceMode[];
     setMode: (mode: AppearanceMode) => void;
   };
   hotspots?: {

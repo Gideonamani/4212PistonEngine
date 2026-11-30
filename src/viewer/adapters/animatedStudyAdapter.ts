@@ -11,6 +11,7 @@ import { focusModeOrDefault, partLook, partRole, spotlightPalette } from '../cor
 import { effectiveFocusMode } from '../core/spotlight-fallback';
 import { OVER_GHOST_ORDER } from '../core/ghost-order.mjs';
 import { groupColourMap } from '../core/inspection-colours.mjs';
+import { TOY_FINISH, toyColour } from '../core/toy-colours.mjs';
 import { closeUpOnSpotlight } from '../core/spotlight-closeup';
 import {
   crankAngleForMotion,
@@ -188,6 +189,9 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
   // and not its own colour, so a tint on it would read as grey.
   const materialFinish = new Map<THREE.Material, { metalness: number; roughness: number }>();
   for (const mesh of meshes) for (const material of meshMaterials(mesh) as THREE.MeshStandardMaterial[]) { materialColors.set(material, material.color.clone()); materialFinish.set(material, { metalness: material.metalness, roughness: material.roughness }); }
+  // Toy plastic: each part's kit colour, chosen once from its material's name, its part id and its own colour (core/toy-colours.mjs).
+  const toyColours = new Map<THREE.Material, THREE.Color>();
+  for (const mesh of meshes) for (const material of meshMaterials(mesh) as THREE.MeshStandardMaterial[]) toyColours.set(material, new THREE.Color(toyColour(material.name, mesh.userData.partId, `#${material.color.getHexString()}`).colour));
   // A model without power paths is coloured by the group each part is in, by the order the groups appear in the contract.
   const groupColours = groupColourMap(contract.parts.map((part: any) => part.group));
   const motionVisibility = (display: ReturnType<typeof resolveMotionDisplay>) => (id: string) => !display.visibleSet || display.visibleSet.has(id) || focus.has(id) || Boolean(isolation?.has(id));
@@ -241,6 +245,8 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
         const ghost = look === 'ghost';
         material.opacity = ghost ? palette.ghostOpacity : 1; material.transparent = ghost || overGhost; material.depthWrite = !ghost;
         material.color.copy(materialColors.get(material)!);
+        const toy = snapshot.appearance === 'toy';
+        if (toy) material.color.copy(toyColours.get(material)!);
         if (paths.length && snapshot.appearance === 'inspection') material.color.set(part?.role === 'teaching-fixture' ? '#46515a' : pathColors[part?.group] || '#84929e');
         if (paths.length && snapshot.appearance === 'inspection' && /Spring|Plate|Plunger/.test(id)) material.color.set(0x379e9b);
         const inspectionByGroup = !paths.length && snapshot.appearance === 'inspection';
@@ -250,8 +256,8 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
           material.metalness = part?.role === 'teaching-fixture' ? 0.25 : 0.42;
           material.roughness = part?.role === 'teaching-fixture' ? 0.62 : 0.36;
         } else {
-          material.metalness = inspectionByGroup ? Math.min(finish.metalness, 0.3) : finish.metalness;
-          material.roughness = inspectionByGroup ? Math.max(finish.roughness, 0.5) : finish.roughness;
+          material.metalness = toy ? TOY_FINISH.metalness : inspectionByGroup ? Math.min(finish.metalness, 0.3) : finish.metalness;
+          material.roughness = toy ? TOY_FINISH.roughness : inspectionByGroup ? Math.max(finish.roughness, 0.5) : finish.roughness;
         }
         if (ghost) material.color.set(palette.ghostColor);
         else if (look === 'pale') material.color.set(palette.paleColor);
@@ -517,7 +523,7 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
         },
       } : {}),
       section: section.feature,
-      appearance: { setMode(mode) { snapshot.appearance = mode; applyAppearance(); runtime.render(); onChange(); } },
+      appearance: { modes: ['inspection', 'cad', 'toy'], setMode(mode) { snapshot.appearance = mode; applyAppearance(); runtime.render(); onChange(); } },
     },
     dispose() { setPlaying(false); stopWatchingTheme?.(); runtime.setPickTargets([]); mixer.stopAllAction(); mixer.uncacheRoot(root); multiCycleVisuals?.dispose(); mechFlowVisuals?.dispose(); section.dispose(); runtime.scene.remove(root, arrows, route); disposeObject(root); disposeObject(arrows); disposeObject(route); },
   };
