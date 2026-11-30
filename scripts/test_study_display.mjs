@@ -9,7 +9,7 @@ const registry = readJson('src/data/models.json');
 const studies = registry.filter((model) => model.adapter === 'animated-study');
 
 test('R10 and Merlin declare their framing; the other animated studies keep their own orientation', () => {
-  assert.equal(studies.length, 8, 'eight animated-study models');
+  assert.equal(studies.length, 10, 'ten animated-study models (the two Lycoming engines are baked studies)');
   for (const model of studies) {
     const contract = readJson(`web/${model.contractUrl.replace(/^\.\//, '').replace(/\?.*$/, '')}`);
     if (model.id === 'gtsio520-h-r10-mechanism-study') {

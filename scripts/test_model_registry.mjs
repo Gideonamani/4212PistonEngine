@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 const registry=JSON.parse(fs.readFileSync(new URL('../src/data/models.json',import.meta.url),'utf8'));
 
 assert.deepEqual(registry.map(model=>model.id),['cylinder','gtsio520-h-v5-teaching-engine','gtsio520-h-r10-mechanism-study','wright-1903-engine','wright-1903-reconstruction','langley-manly-balzer-1903','gnome-monosoupape-1913','merlin-iii-operating-study-4','hydraulic-tappet','oil-pump','accessory-drives','diesel-cylinder','two-stroke-cylinder','lycoming-io320-b1a','lycoming-o320-d2j','bendix-s20-magneto']);
-assert.deepEqual(registry.map(model=>model.adapter),['operating-cylinder','full-engine','animated-study','static-gltf','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','operating-cylinder','operating-cylinder','static-gltf','static-gltf','static-gltf']);
+assert.deepEqual(registry.map(model=>model.adapter),['operating-cylinder','full-engine','animated-study','static-gltf','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','animated-study','operating-cylinder','operating-cylinder','animated-study','animated-study','static-gltf']);
 assert.equal(new Set(registry.map(model=>model.id)).size,registry.length,'model ids must be unique');
 assert.ok(registry.every(model=>model.label&&model.shortLabel&&model.summary));
 assert.ok(registry.every(model=>!('imageType' in model)),'card pictures come from previewUrl, not a guessed illustration type');
@@ -52,6 +53,33 @@ for (const model of registry) {
   const catalogue=JSON.parse(text);
   assert.equal(catalogue.model,model.id,`${model.id}: the catalogue names its own model`);
   assert.equal(catalogue.parts.length,Number(/^(\d+) named parts$/.exec(model.capabilities.find(item=>item.kind==='parts').note)?.[1]),`${model.id}: the parts note counts the catalogue`);
+}
+
+// The two Lycoming engines are baked animated studies (scripts/bake_web_motion.py in lycoming-io320-ttc): a GLB with its clips inside, and a
+// contract that lists them and is bound to that exact GLB by its SHA-256. The ?v= tokens are the first 12 digits of that hash, as for the
+// other studies, so a replaced file cannot keep the cached contract of the old one.
+for (const id of ['lycoming-io320-b1a','lycoming-o320-d2j']) {
+  const model=registry.find(entry=>entry.id===id);
+  assert.equal(model.adapter,'animated-study',`${id} is a baked study`);
+  const token=/^\.\/([a-z0-9-]+)\.glb\.gz\?v=([0-9a-f]{12})$/.exec(model.sources[0].localUrl);
+  assert.ok(token,`${id}: the source is ./<name>.glb.gz?v=<12 hex digits>`);
+  const contractToken=/^\.\/([a-z0-9-]+-contract\.json)\?v=([0-9a-f]{12})$/.exec(model.contractUrl);
+  assert.ok(contractToken,`${id}: the contract is ./<name>-contract.json?v=<12 hex digits>`);
+  assert.equal(contractToken[2],token[2],`${id}: the contract and the GLB carry the same hash token`);
+  const contract=JSON.parse(fs.readFileSync(new URL(`../web/${contractToken[1]}`,import.meta.url),'utf8'));
+  assert.equal(contract.schema,'4212.animated-study/v1');
+  assert.equal(contract.model,id);
+  assert.ok(contract.asset_sha256.startsWith(token[2]),`${id}: asset_sha256 starts with the ?v= token`);
+  const motionIds=contract.motions.map(motion=>motion.id);
+  for (const role of [/operat|cycle/i,/explod/i,/reassembl/i]) assert.ok(motionIds.some(motionId=>role.test(motionId)),`${id}: a motion matching ${role}`);
+  assert.ok(contract.motions.every(motion=>motion.stages.length>=1),`${id}: every motion has a stage`);
+  for (const key of ['exploded','reassembly']) assert.ok(contract.motions.find(motion=>motion.id===key).stages.length>=3,`${id}: ${key} has scrub points, so the quiz slider has layers`);
+  assert.equal(model.capabilities.find(item=>item.kind==='parts').note,`${contract.parts.length} named parts`,`${id}: the parts note counts the contract`);
+  assert.equal(model.capabilities.find(item=>item.kind==='animated').note,`${contract.motions.length} saved motions`);
+  assert.ok(model.capabilities.some(item=>item.kind==='exploded'),`${id}: it claims an exploded view and its contract has one`);
+  assert.ok(!('partCatalogueUrl' in model),`${id}: a catalogue belongs to a static model; the contract lists the parts now`);
+  const file=new URL(`../web/${token[1]}.glb.gz`,import.meta.url);
+  if (fs.existsSync(file)) assert.equal(crypto.createHash('sha256').update(zlib.gunzipSync(fs.readFileSync(file))).digest('hex'),contract.asset_sha256,`${id}: the contract is bound to a different GLB than the one in web/`);
 }
 
 const cylinder=registry.find(model=>model.id==='cylinder');

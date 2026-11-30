@@ -55,8 +55,8 @@ const engineClassify = (name) => {
 };
 
 export const RULES = {
-  'lycoming-io320-b1a': { evidence: 'reconstructed', groups: ENGINE_GROUPS, classify: engineClassify },
-  'lycoming-o320-d2j': { evidence: 'reconstructed', groups: ENGINE_GROUPS, classify: engineClassify },
+  'lycoming-io320-b1a': { evidence: 'reconstructed', groups: ENGINE_GROUPS, classify: engineClassify, input: 'lycoming-io320-b1a.glb.gz', registered: false },
+  'lycoming-o320-d2j': { evidence: 'reconstructed', groups: ENGINE_GROUPS, classify: engineClassify, input: 'lycoming-o320-d2j.glb.gz', registered: false },
   // The S-20 names are "pc303_<callout>_<part>_<instance>": the callout is the item number in the Lycoming PC-303 parts catalog figure.
   'bendix-s20-magneto': {
     evidence: 'reconstructed',
@@ -70,13 +70,21 @@ export const RULES = {
   },
 };
 
-function decodedModel(model) {
+/** The file a catalogue is generated from: the rules' own `input` (a static export that is no longer the registered model), else the model's source. */
+export function inputFile(model) {
+  const input = RULES[model.id]?.input;
+  if (input) return { name: input, compressed: input.endsWith('.gz') };
   const source = model.sources?.[0];
   if (!source?.localUrl) throw Error(`${model.id} has no local source`);
-  const file = here(`../web/${source.localUrl.replace(/^\.\//, '').split('?')[0]}`);
+  return { name: source.localUrl.replace(/^\.\//, '').split('?')[0], compressed: Boolean(source.compressed) };
+}
+
+export function decodedModel(model) {
+  const { name, compressed } = inputFile(model);
+  const file = here(`../web/${name}`);
   if (!fs.existsSync(file)) throw Error(`${file.pathname} is missing: restore the models first (python scripts/fetch_drive_assets.py)`);
   const bytes = fs.readFileSync(file);
-  return source.compressed ? zlib.gunzipSync(bytes) : bytes;
+  return compressed ? zlib.gunzipSync(bytes) : bytes;
 }
 
 function gltfJson(glb) {
@@ -117,8 +125,9 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
     const sha = crypto.createHash('sha256').update(text).digest('hex');
     const counts = JSON.parse(text).groups.map((group) => `${group.label}: ${JSON.parse(text).parts.filter((part) => part.group === group.id).length}`);
     const registryUrl = `./${model.id}-parts.json?v=${sha.slice(0, 12)}`;
+    const registered = RULES[model.id].registered !== false;
     if (check) {
-      const same = fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text && model.partCatalogueUrl === registryUrl;
+      const same = fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text && (!registered || model.partCatalogueUrl === registryUrl);
       console.log(`${same ? 'current ' : 'STALE   '} ${model.id}`);
       stale += same ? 0 : 1;
     } else {
@@ -127,9 +136,10 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
       const registryFile = here('../src/data/models.json');
       const before = fs.readFileSync(registryFile, 'utf8');
       const pattern = new RegExp(`("partCatalogueUrl": "\\./${model.id}-parts\\.json\\?v=)[0-9a-f]{12}`);
-      if (!pattern.test(before)) console.warn(`  note: ${model.id} has no partCatalogueUrl in src/data/models.json yet; add "partCatalogueUrl": "${registryUrl}"`);
+      if (!registered) { /* a baker input: not in the registry, nothing to rewrite there */ }
+      else if (!pattern.test(before)) console.warn(`  note: ${model.id} has no partCatalogueUrl in src/data/models.json yet; add "partCatalogueUrl": "${registryUrl}"`);
       else fs.writeFileSync(registryFile, before.replace(pattern, `$1${sha.slice(0, 12)}`));
-      console.log(`${model.id}: ${JSON.parse(text).parts.length} parts -> web/${model.id}-parts.json (partCatalogueUrl ?v=${sha.slice(0, 12)})`);
+      console.log(`${model.id}: ${JSON.parse(text).parts.length} parts -> web/${model.id}-parts.json` + (registered ? ` (partCatalogueUrl ?v=${sha.slice(0, 12)})` : ' (baker input, not registered)'));
       console.log(`  ${counts.join('; ')}`);
     }
   }
