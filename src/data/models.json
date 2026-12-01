@@ -513,7 +513,7 @@
     "capabilities": [
       {
         "kind": "animated",
-        "note": "6 saved motions"
+        "note": "11 saved motions"
       },
       {
         "kind": "exploded",
@@ -521,20 +521,20 @@
       },
       {
         "kind": "parts",
-        "note": "305 named parts"
+        "note": "374 named parts"
       }
     ],
     "previewUrl": "./model-previews/lycoming-io320-b1a.webp",
     "sources": [
       {
-        "localUrl": "./lycoming-io320-b1a-operating-internals.glb.gz?v=08db6cc22926",
+        "localUrl": "./lycoming-io320-b1a-operating-internals.glb.gz?v=87d15539c601",
         "compressed": true,
-        "transferBytes": 7720135,
-        "decodedBytes": 12727280,
-        "driveId": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw"
+        "transferBytes": 9451267,
+        "decodedBytes": 15850352,
+        "driveId": "11uvIWEnQFdLXrtm6J4zx-nFpQnyU6Klb"
       }
     ],
-    "contractUrl": "./lycoming-io320-b1a-contract.json?v=08db6cc22926"
+    "contractUrl": "./lycoming-io320-b1a-contract.json?v=87d15539c601"
   },
   {
     "id": "lycoming-o320-d2j",

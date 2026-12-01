@@ -147,9 +147,9 @@
     },
     {
       "path": "web/lycoming-io320-b1a-operating-internals.glb.gz",
-      "drive_id": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw",
-      "bytes": 7720135,
-      "sha256": "0827dadf849ff6dadf2a0c792529d81523be8409f52e4b1d711a6789986b2831"
+      "drive_id": "11uvIWEnQFdLXrtm6J4zx-nFpQnyU6Klb",
+      "bytes": 9451267,
+      "sha256": "458a183ed6b7c798d8898e214631798ef82921aa70202273b92c8830ce8a98f9"
     },
     {
       "path": "web/lycoming-o320-d2j.glb.gz",
@@ -172,6 +172,13 @@
   ],
   "history_policy": "New unpublished accessory commits exclude model binaries. Existing published history retained; native CAD and exported GLBs are no longer tracked going forward.",
   "previous_web_releases": [
+    {
+      "path": "web/lycoming-io320-b1a-operating-internals.glb.gz",
+      "drive_id": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw",
+      "bytes": 7720135,
+      "sha256": "0827dadf849ff6dadf2a0c792529d81523be8409f52e4b1d711a6789986b2831",
+      "retained_reason": "IO-320-B1A 20261130 operating-internals release (6 clips, 305 parts), retained so the 20261201 re-bake with the lycoming-io320-ttc PR #20 plumbing clearance fixes and PR #21 involute gears can be rolled back."
+    },
     {
       "path": "web/accessory-drives.glb.gz",
       "drive_id": "1LS2Hwc27wVkavCzc6ODt26BDEt-okTy6",
