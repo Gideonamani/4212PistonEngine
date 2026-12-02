@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { appReady, expect, expectAccessibleAndTouchable, expectNoHorizontalOverflow, test } from './fixtures';
+import { appReady, expect, expectAccessibleAndTouchable, expectNoHorizontalOverflow, onlyIn, test } from './fixtures';
 import { cylinderParts, stepToCylinderPart } from './viewer-helpers';
 
 // The Check screen's answer areas for the question types beyond multiple choice and ordering: a number typed with a tolerance, and
@@ -164,6 +164,9 @@ async function openClickCheck(page: Page) {
 }
 
 test.describe('model-click question', () => {
+  // Each test here loads and redraws a 3D model, which takes a minute or more under software drawing. They run on the narrowest phone and the
+  // tablet, the two ends of the layout; the question types without a model keep every size.
+  onlyIn('phone-320', 'tablet-768');
   // The cylinder downloads in each test, and every step from part to part redraws it, which takes seconds on a CI runner's software renderer.
   test.describe.configure({ timeout: 300_000 });
   test('there is no list of part names to choose from: the part is found on the model, or stepped to without its name', async ({ page, problems }) => {
@@ -283,6 +286,9 @@ async function openNameCheck(page: Page) {
 }
 
 test.describe('name-part question', () => {
+  // Each test here loads and redraws a 3D model, which takes a minute or more under software drawing. They run on the narrowest phone and the
+  // tablet, the two ends of the layout; the question types without a model keep every size.
+  onlyIn('phone-320', 'tablet-768');
   // The cylinder downloads in each test, which is slow on a busy runner.
   test.describe.configure({ timeout: 240_000 });
   test('the model shows the part without naming it; the right name is marked, and a wrong one is corrected', async ({ page, problems }) => {
@@ -371,6 +377,9 @@ async function openNumberCheck(page: Page, fixture: { id: string } = numberPack)
 }
 
 test.describe('part-number question', () => {
+  // Each test here loads and redraws a 3D model, which takes a minute or more under software drawing. They run on the narrowest phone and the
+  // tablet, the two ends of the layout; the question types without a model keep every size.
+  onlyIn('phone-320', 'tablet-768');
   // The cylinder downloads in each test, which is slow on a busy runner.
   test.describe.configure({ timeout: 240_000 });
   test('the screen says the numbers are the IO-520\'s, never the GTSIO-520-H\'s, before and after the answer', async ({ page, problems }) => {
