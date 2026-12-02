@@ -63,7 +63,24 @@ async function fromNetworkThenShell(request) {
 
 async function savedFirst(request, cacheName) {
   // ignoreVary: a module script asks with an Origin header that the install did not send, and the server's Vary would refuse the match.
-  const saved = await caches.match(request, { ignoreSearch: cacheName === SHELL, ignoreVary: true });
+  const exact = await caches.match(request, { ignoreVary: true });
+  if (exact) return exact;
+  // A query names one version of the file (the registry's contract and part-list URLs carry ?v=<asset hash>). The copy saved at install
+  // is stored under the bare path and may be another version: after a model update, an older build's saved contract would otherwise
+  // answer the new ?v= and fail the app's asset hash check. So a versioned request goes to the network, is saved under its full URL,
+  // and falls back to the bare saved copy only offline.
+  if (cacheName === SHELL && new URL(request.url).search) {
+    try {
+      const response = await fetch(request);
+      if (response.ok) (await caches.open(cacheName)).put(request, response.clone());
+      return response;
+    } catch (error) {
+      const saved = await caches.match(request, { ignoreSearch: true, ignoreVary: true });
+      if (saved) return saved;
+      throw error;
+    }
+  }
+  const saved = cacheName === SHELL ? await caches.match(request, { ignoreSearch: true, ignoreVary: true }) : undefined;
   if (saved) return saved;
   const response = await fetch(request);
   if (response.ok || response.type === 'opaque') (await caches.open(cacheName)).put(request, response.clone());
