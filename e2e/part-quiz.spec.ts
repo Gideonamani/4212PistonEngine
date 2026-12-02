@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import type { Locator, Page } from '@playwright/test';
-import { appReady, expect, expectAccessibleAndTouchable, expectNoHorizontalOverflow, test } from './fixtures';
+import { appReady, expect, expectAccessibleAndTouchable, expectNoHorizontalOverflow, onlyIn, test } from './fixtures';
 
 // The 3D part quizzes on the Check screen: one for every model that has parts to tap, made on the spot from the model's own part data.
 // The oil pump is the smallest model, so these tests load fast; the generator itself is covered against every model by
@@ -9,6 +9,8 @@ import { appReady, expect, expectAccessibleAndTouchable, expectNoHorizontalOverf
 // A round of ten questions touches the model four times each (choose, verify, reveal, reset), and a CI runner's software renderer takes
 // seconds to redraw it.
 test.describe.configure({ timeout: 300_000 });
+// Every quiz loads a 3D model, so the file runs on the narrowest phone and the tablet, the two ends of the layout.
+onlyIn('phone-320', 'tablet-768');
 
 const models = JSON.parse(fs.readFileSync('src/data/models.json', 'utf8')) as { id: string; shortLabel: string; adapter: string }[];
 const quizzable = models.filter((model) => model.adapter !== 'static-gltf');
