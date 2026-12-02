@@ -44,6 +44,9 @@ async function changed(page: Page, before: Buffer, after: Buffer) {
 for (const id of ENGINES) {
   test(`${id}: every baked motion is offered, the exploded view spreads the model, a tap names a part, the cycle overlay fires 1-3-2-4, and it opens as the toy kit`, async ({ page, problems }) => {
     const contract = contractOf(id);
+    // The test pages through every motion the contract declares, so its budget grows with them: the 11-motion IO-320-B1A needs
+    // more than the 6-motion O-320-D2J under software drawing in CI.
+    test.setTimeout(Math.max(300_000, 120_000 + 30_000 * contract.motions.length));
     await page.goto('/#/explore');
     await appReady(page);
     await page.locator(`button[aria-describedby="capabilities-${id}"]`).click();
