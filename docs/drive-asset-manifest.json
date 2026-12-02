@@ -159,9 +159,9 @@
     },
     {
       "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
-      "drive_id": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8",
-      "bytes": 6861423,
-      "sha256": "f8bc3a8e79cd39394938deb18ea786d6cc959508638ec49b9e920e3a419aebe3"
+      "drive_id": "1UmtfmQO1nEo-0Y6NM1VGwgTH4mzhSNVG",
+      "bytes": 5246992,
+      "sha256": "9e5cc9eb4a5c3e7d3a673c528453f6e3bcee243dda476cbad7fe00db8368efa0"
     },
     {
       "path": "web/bendix-s20-cutaway.glb.gz",
@@ -172,6 +172,13 @@
   ],
   "history_policy": "New unpublished accessory commits exclude model binaries. Existing published history retained; native CAD and exported GLBs are no longer tracked going forward.",
   "previous_web_releases": [
+    {
+      "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
+      "drive_id": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8",
+      "bytes": 6861423,
+      "sha256": "f8bc3a8e79cd39394938deb18ea786d6cc959508638ec49b9e920e3a419aebe3",
+      "retained_reason": "O-320-D2J 20261130 operating-internals release (6 clips, 223 parts), retained so the 20261202 pure-CAD 554-solid MEDIS 6-gate verified release (Option A exploded + single-clip reverse reassembly) can be rolled back."
+    },
     {
       "path": "web/lycoming-io320-b1a-operating-internals.glb.gz",
       "drive_id": "1psQHK-rUQlGerzLc_9CTJo2vM6xetvWw",

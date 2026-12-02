@@ -396,7 +396,7 @@
         "path": "explore-lycoming-o320-d2j.webp",
         "credit": "Rendered from the app's Lycoming O-320-D2J engine study model",
         "license": "Course material",
-        "model_version": "b066c7ee15d2"
+        "model_version": "82fecda03120"
       },
       "bendix-s20-magneto": {
         "kind": "render",
