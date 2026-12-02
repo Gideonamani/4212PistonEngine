@@ -543,11 +543,11 @@
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
     "adapter": "animated-study",
     "defaultAppearance": "toy",
-    "summary": "Reconstructed Lycoming O-320-D2J. Its internals reuse the IO-320 design; timing and separation are illustrative.",
+    "summary": "Standalone CAD Lycoming O-320-D2J (554 solids); timing and Option A separation are illustrative.",
     "capabilities": [
       {
         "kind": "animated",
-        "note": "6 saved motions"
+        "note": "3 saved motions"
       },
       {
         "kind": "exploded",
@@ -555,20 +555,20 @@
       },
       {
         "kind": "parts",
-        "note": "223 named parts"
+        "note": "554 named parts"
       }
     ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
     "sources": [
       {
-        "localUrl": "./lycoming-o320-d2j-operating-internals.glb.gz?v=c005919ca29a",
+        "localUrl": "./lycoming-o320-d2j-operating-internals.glb.gz?v=06bf5724b35b",
         "compressed": true,
-        "transferBytes": 6861423,
-        "decodedBytes": 11196896,
-        "driveId": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8"
+        "transferBytes": 5246992,
+        "decodedBytes": 8993564,
+        "driveId": "1UmtfmQO1nEo-0Y6NM1VGwgTH4mzhSNVG"
       }
     ],
-    "contractUrl": "./lycoming-o320-d2j-contract.json?v=c005919ca29a"
+    "contractUrl": "./lycoming-o320-d2j-contract.json?v=06bf5724b35b"
   },
   {
     "id": "bendix-s20-magneto",
