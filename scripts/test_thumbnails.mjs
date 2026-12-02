@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
 import { validateLessonPack } from '../web/schema/content-schema.mjs';
+import { modelVersion } from './model-version.mjs';
 
 const manifest = JSON.parse(fs.readFileSync('web/lessons-manifest.json', 'utf8'));
 const packs = manifest.packs.map((path) => JSON.parse(fs.readFileSync(`web/${path.replace(/^\.\//, '')}`, 'utf8')));
@@ -91,6 +92,19 @@ test('every Explore model has a distinct preview that sources.json can rebuild',
     seen.set(hash, model.id);
     const item = sources.previews.items[model.id];
     assert.ok(item.credit && item.license, `${model.id} needs a credit and licence in sources.json`);
+  }
+});
+
+// A model re-released (new Drive file, new ?v= key or a new contract) needs a new gallery preview in the same change: the tile in
+// the Explore menu must show the model the learner will open.
+test('every gallery preview was rendered from the model now registered', () => {
+  for (const model of models) {
+    const expected = modelVersion(model);
+    const recorded = sources.previews.items[model.id]?.model_version;
+    assert.equal(recorded, expected, `${model.id}: the registered model has changed since its gallery preview was rendered. Re-render `
+      + `scripts/thumbnail_sources/${sources.previews.items[model.id]?.path ?? '<render>'} from the new model, run `
+      + `python scripts/build_thumbnails.py --only ${model.id}, then set previews.items["${model.id}"].model_version to "${expected}" `
+      + 'in web/thumbnails/sources.json.');
   }
 });
 

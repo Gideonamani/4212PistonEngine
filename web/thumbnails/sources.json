@@ -291,102 +291,119 @@
       640,
       640
     ],
+    "model_version_note": "model_version is scripts/model-version.mjs of the registry entry the preview was rendered from. scripts/test_thumbnails.mjs fails when a model is re-released and its preview is not. To refresh a render preview: node scripts/render_model_preview.mjs <id> --record (look at the result before committing). Values recorded on 2026-12-02 for previews made before tracking began carry them over unchecked; lycoming-io320-b1a was re-rendered that day.",
     "items": {
       "cylinder": {
         "kind": "render",
         "path": "explore-cylinder.webp",
         "credit": "Rendered from the app's operating-cylinder teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "92069be5d94a"
       },
       "gtsio520-h-v5-teaching-engine": {
         "kind": "render",
         "path": "explore-full-engine.webp",
         "credit": "Rendered from the app's GTSIO-520-H full-engine teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "c5609c7c95df"
       },
       "gtsio520-h-r10-mechanism-study": {
         "kind": "render",
         "path": "explore-gtsio520-h-r10-mechanism-study.webp",
         "credit": "Rendered from the app's GTSIO-520-H whole-engine reconstruction draft",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "5c670034b6de"
       },
       "wright-1903-engine": {
         "kind": "render",
         "path": "explore-wright-1903-engine.webp",
         "credit": "Rendered from the Smithsonian NASM 1903 Wright Flyer engine scan",
-        "license": "CC0"
+        "license": "CC0",
+        "model_version": "403dfc89194b"
       },
       "wright-1903-reconstruction": {
         "kind": "render",
         "path": "explore-wright-1903-reconstruction.webp",
         "credit": "Rendered from the app's Wright revision-2 reconstruction (assembled)",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "42a806a605ef"
       },
       "langley-manly-balzer-1903": {
         "kind": "render",
         "path": "explore-langley-manly-balzer-1903.webp",
         "credit": "Rendered from the app's Langley / Manly-Balzer 1903 reconstruction (assembled)",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "f247825cdd06"
       },
       "gnome-monosoupape-1913": {
         "kind": "render",
         "path": "explore-gnome-monosoupape-1913.webp",
         "credit": "Rendered from the app's Gnome Monosoupape 1913 reconstruction (assembled)",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "02ef03fefb53"
       },
       "hydraulic-tappet": {
         "kind": "render",
         "path": "explore-hydraulic-tappet.webp",
         "credit": "Rendered from the app's hydraulic tappet teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "d2d320f310e0"
       },
       "oil-pump": {
         "kind": "render",
         "path": "explore-oil-pump.webp",
         "credit": "Rendered from the app's IO-520 oil pump teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "3bad2916c0f8"
       },
       "accessory-drives": {
         "kind": "render",
         "path": "explore-accessory-drives.webp",
         "credit": "Rendered from the app's GTSIO-520-H accessory drives teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "23ca91100fce"
       },
       "merlin-iii-operating-study-4": {
         "kind": "render",
         "path": "explore-merlin-iii-operating-study-4.webp",
         "credit": "Rendered from the app's Merlin III illustrative operating teaching study (inside view)",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "7a3c56bc9202"
       },
       "diesel-cylinder": {
         "kind": "render",
         "path": "explore-diesel-cylinder.webp",
         "credit": "Rendered from the app's illustrative 4-stroke aircraft diesel cylinder teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "49e113794224"
       },
       "two-stroke-cylinder": {
         "kind": "render",
         "path": "explore-two-stroke-cylinder.webp",
         "credit": "Rendered from the app's illustrative 2-stroke loop-scavenged cylinder teaching model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "801332f5d6b2"
       },
       "lycoming-io320-b1a": {
         "kind": "render",
         "path": "explore-lycoming-io320-b1a.webp",
-        "credit": "Rendered from the app's Lycoming IO-320-B1A engine study model",
-        "license": "Course material"
+        "credit": "Rendered from the app's Lycoming IO-320-B1A engine study model (20261201 re-bake: plumbing, clamped harness, involute pump gears)",
+        "license": "Course material",
+        "model_version": "be871502b988"
       },
       "lycoming-o320-d2j": {
         "kind": "render",
         "path": "explore-lycoming-o320-d2j.webp",
         "credit": "Rendered from the app's Lycoming O-320-D2J engine study model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "b066c7ee15d2"
       },
       "bendix-s20-magneto": {
         "kind": "render",
         "path": "explore-bendix-s20-magneto.webp",
         "credit": "Rendered from the app's Bendix S-20 magneto cutaway model",
-        "license": "Course material"
+        "license": "Course material",
+        "model_version": "950594609a2f"
       }
     }
   },
