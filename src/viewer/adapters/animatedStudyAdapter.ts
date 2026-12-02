@@ -75,8 +75,9 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
   // Solve the initial poses and appearance off-stage; intermediate samples need no full-assembly draw.
   root.updateMatrixWorld(true); runtime.fit(root, fitDirection, definition.fitPadding);
   const procedural = createProceduralStudySampler(contract, partsById, root);
+  const clipFor = (motion: any) => clips.get(motion.clip || motion.id);
   for (const motion of contract.motions) {
-    if (!clips.has(motion.id) && !procedural.supports(motion)) throw Error(`Saved motion is missing: ${motion.id}`);
+    if (!clipFor(motion) && !procedural.supports(motion)) throw Error(`Saved motion is missing: ${motion.id}`);
   }
   const bounds = new THREE.Box3().setFromObject(root);
   const multiCycleSpec = multiCylinderSpec(definition.id, contract);
@@ -276,13 +277,14 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
   const stopWatchingTheme = runtime.onThemeChange?.(() => { applyAppearance(); onChange(); });
   const applyPose = (value: number) => {
     const clamped = Math.max(0, Math.min(100, value));
-    const clip = clips.get(active.id);
+    const effective = active.reverse ? 100 - clamped : clamped;
+    const clip = clipFor(active);
     if (clip && action) {
-      action.time = clip.duration * clamped / 100;
+      action.time = clip.duration * effective / 100;
       mixer.update(0);
       root.updateMatrixWorld(true);
     } else {
-      procedural.apply(active, clamped);
+      procedural.apply(active, effective);
     }
   };
   const syncMultiCycle = () => {
@@ -335,7 +337,7 @@ export async function createAnimatedStudySession(definition: ModelDefinition, co
     const motion = contract.motions.find((motion: any) => motion.id === id);
     if (!motion) throw Error(`Unknown saved motion: ${id}`);
     setPlaying(false); mixer.stopAllAction(); active = motion;
-    const clip = clips.get(id);
+    const clip = clipFor(motion);
     if (clip) {
       action = mixer.clipAction(clip); action.reset().setLoop(THREE.LoopOnce, 1).play(); action.clampWhenFinished = true; action.paused = true;
     } else {
