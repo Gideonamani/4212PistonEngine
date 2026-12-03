@@ -9,6 +9,7 @@ import { useModelViewer } from './useModelViewer';
 import { PartCard } from './PartCard';
 import { useDrawerHeight, useFloatingPosition } from './useFloatingPanel';
 import { cycleMeta, cycleState } from './engineering/cycle-model.mjs';
+import { selectionMatchesGroup } from './controls/system-view.mjs';
 
 const PLAYER_PREFERENCE = '4212-explore-show-player';
 const SHOW_PART_CARD_PREFERENCE = '4212-explore-show-part-card';
@@ -176,6 +177,16 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
             snapshot={snapshot}
             move={move}
             onClose={() => setPlayerPreference(false)}
+            systemView={features.components && features.focus ? {
+              group: controls.parts.group,
+              groupSelected: selectionMatchesGroup(features.components.items, controls.parts.group, controls.parts.selectedIds),
+              onSelectGroup: controls.parts.setGroup,
+              selectedCount: controls.parts.selectedIds.length,
+              selectionLabel: controls.spotlight.target.label,
+              focusMode: controls.spotlight.current,
+              onChooseFocusMode: controls.spotlight.choose,
+              onClearSelection: controls.parts.clearSelected,
+            } : undefined}
           />
         )}</FloatingMotionPlayer>
       )}
