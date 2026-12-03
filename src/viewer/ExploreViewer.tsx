@@ -176,6 +176,15 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
             snapshot={snapshot}
             move={move}
             onClose={() => setPlayerPreference(false)}
+            systemView={features.components && features.focus ? {
+              group: controls.parts.group,
+              onSelectGroup: controls.parts.setGroup,
+              selectedCount: controls.parts.selectedIds.length,
+              selectionLabel: controls.spotlight.target.label,
+              focusMode: controls.spotlight.current,
+              onChooseFocusMode: controls.spotlight.choose,
+              onClearSelection: controls.parts.clearSelected,
+            } : undefined}
           />
         )}</FloatingMotionPlayer>
       )}
