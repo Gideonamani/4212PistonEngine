@@ -159,9 +159,9 @@
     },
     {
       "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
-      "drive_id": "1UmtfmQO1nEo-0Y6NM1VGwgTH4mzhSNVG",
-      "bytes": 5246992,
-      "sha256": "9e5cc9eb4a5c3e7d3a673c528453f6e3bcee243dda476cbad7fe00db8368efa0"
+      "drive_id": "1Ob0SMfmzMGDhQaHW7bYlrfboXb3ai3NU",
+      "bytes": 5309333,
+      "sha256": "733ab73a617a5b37778bf567823074c846b9f7f9b245796a176e4dd8fa71abf0"
     },
     {
       "path": "web/bendix-s20-cutaway.glb.gz",
@@ -172,6 +172,13 @@
   ],
   "history_policy": "New unpublished accessory commits exclude model binaries. Existing published history retained; native CAD and exported GLBs are no longer tracked going forward.",
   "previous_web_releases": [
+    {
+      "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
+      "drive_id": "1UmtfmQO1nEo-0Y6NM1VGwgTH4mzhSNVG",
+      "bytes": 5246992,
+      "sha256": "9e5cc9eb4a5c3e7d3a673c528453f6e3bcee243dda476cbad7fe00db8368efa0",
+      "retained_reason": "O-320-D2J 20261202 554-solid release (with 5-solid starter placeholder), retained so the 558-solid release with the photo-derived 9-solid Electro MZ-6222 starter can be rolled back."
+    },
     {
       "path": "web/lycoming-o320-d2j-operating-internals.glb.gz",
       "drive_id": "1QeoobnREbAX5yx1vAyyWXLNcsclpV-I8",

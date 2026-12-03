@@ -1,8 +1,8 @@
 {
   "schema": "4212.animated-study/v1",
   "model": "lycoming-o320-d2j",
-  "scope": "Pure-CAD standalone Lycoming O-320-D2J reconstruction verified across all 6 MEDIS assembly gates (554 solids, 0 floating parts, 0.00 mm\u00b3 pushrod/tappet overlap, exact LW-13353 rear-bay sump mate and 68\u00b0 intake flanges). Operating kinematics show the crankshaft, camshaft, 4 pistons/rods, 8 intake/exhaust valves (1-3-2-4 firing order), starter ring gear and alternator drive; exploded separation follows MEDIS Option A uniform parent-child orthogonal stacking, with reassembly played in reverse from the same clip.",
-  "reference": "PC-O-320-D2J Illustrated Parts Catalog, 60297-30 Operator's Manual, 60294-7 Overhaul Manual & MEDIS 6-Gate Audit.",
+  "scope": "Pure-CAD standalone Lycoming O-320-D2J reconstruction verified across all 6 MEDIS assembly gates (558 solids, photo-derived 9-solid Electro MZ-6222 starter, 0 floating parts, 0.00 mm\u00b3 pushrod/tappet overlap, exact LW-13353 rear-bay sump mate and 68\u00b0 intake flanges). Operating kinematics show the crankshaft, camshaft, 4 pistons/rods, 8 intake/exhaust valves (1-3-2-4 firing order), starter ring gear and alternator drive; exploded separation follows MEDIS Option A uniform parent-child orthogonal stacking, with reassembly played in reverse from the same clip.",
+  "reference": "PC-O-320-D2J Illustrated Parts Catalog, 60297-30 Operator's Manual, 60294-7 Overhaul Manual, MZ-6222 Component Study & MEDIS 6-Gate Audit.",
   "groups": [
     {
       "id": "crankcase",
@@ -469,36 +469,6 @@
       "label": "C172P alternator belt",
       "group": "starter-charging",
       "description": "Starter and ALX-8403 alternator. Parametric CAD solid: C172P_alternator_belt."
-    },
-    {
-      "id": "MZ_6222_motor_envelope",
-      "label": "MZ 6222 motor envelope",
-      "group": "starter-charging",
-      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_motor_envelope."
-    },
-    {
-      "id": "MZ_6222_retracted_pinion_envelope",
-      "label": "MZ 6222 retracted pinion envelope",
-      "group": "starter-charging",
-      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_retracted_pinion_envelope."
-    },
-    {
-      "id": "MZ_6222_draft_mount_shoe",
-      "label": "MZ 6222 draft mount shoe",
-      "group": "starter-charging",
-      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_draft_mount_shoe."
-    },
-    {
-      "id": "MZ_6222_terminal_envelope",
-      "label": "MZ 6222 terminal envelope",
-      "group": "starter-charging",
-      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_terminal_envelope."
-    },
-    {
-      "id": "MZ_6222_starter_mount_bracket",
-      "label": "MZ 6222 starter mount bracket",
-      "group": "starter-charging",
-      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_starter_mount_bracket."
     },
     {
       "id": "75736_Oil_filler_tube",
@@ -3373,6 +3343,60 @@
       "label": "AccHousing \u00b7 03D23350 Fuel pump pad cover",
       "group": "accessory-housing",
       "description": "Accessory housing and oil pump. Parametric CAD solid: AccHousing__03D23350_Fuel_pump_pad_cover."
+    },
+    {
+      "id": "MZ_6222_drive_casting_and_mount",
+      "label": "MZ 6222 drive casting and mount",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_drive_casting_and_mount."
+    },
+    {
+      "id": "MZ_6222_drive_shaft",
+      "label": "MZ 6222 drive shaft",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_drive_shaft."
+    },
+    {
+      "id": "MZ_6222_drive_bearing",
+      "label": "MZ 6222 drive bearing",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_drive_bearing."
+    },
+    {
+      "id": "MZ_6222_sliding_pinion_study",
+      "label": "MZ 6222 sliding pinion study",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_sliding_pinion_study."
+    },
+    {
+      "id": "MZ_6222_motor_can",
+      "label": "MZ 6222 motor can",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_motor_can."
+    },
+    {
+      "id": "MZ_6222_brush_cap",
+      "label": "MZ 6222 brush cap",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_brush_cap."
+    },
+    {
+      "id": "MZ_6222_terminal_insulator",
+      "label": "MZ 6222 terminal insulator",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_terminal_insulator."
+    },
+    {
+      "id": "MZ_6222_terminal_post",
+      "label": "MZ 6222 terminal post",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_terminal_post."
+    },
+    {
+      "id": "MZ_6222_terminal_nut",
+      "label": "MZ 6222 terminal nut",
+      "group": "starter-charging",
+      "description": "Starter and ALX-8403 alternator. Parametric CAD solid: MZ_6222_terminal_nut."
     }
   ],
   "motions": [
@@ -3583,7 +3607,7 @@
         {
           "progress": 20,
           "label": "Tier 1 \u2014 Plumbing & external accessories",
-          "note": "Harness, intake runners, drainbacks, magnetos, alternator, starter & MA-4SPA carb clear first."
+          "note": "Harness, intake runners, drainbacks, magnetos, alternator, MZ-6222 starter & MA-4SPA carb clear first."
         },
         {
           "progress": 40,
@@ -3603,7 +3627,7 @@
         {
           "progress": 100,
           "label": "Fully apart",
-          "note": "Tier 5: pistons & rods off crankshaft; all 554 parts separated with uniform parent-child clearance around the stationary crankshaft."
+          "note": "Tier 5: pistons & rods off crankshaft; all 558 parts separated with uniform parent-child clearance around the stationary crankshaft."
         }
       ]
     },
@@ -3647,5 +3671,5 @@
       ]
     }
   ],
-  "asset_sha256": "06bf5724b35b50634c6303238e7903322c18041ba5d50c9e59b8b2b58406c70c"
+  "asset_sha256": "9926446406cf0040b8e51c6424bc48613684d2cbe6c8a26584cb94c2e155bb80"
 }

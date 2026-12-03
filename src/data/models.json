@@ -543,7 +543,7 @@
     "headerLabel": "LYCOMING \u00b7 O-320-D2J",
     "adapter": "animated-study",
     "defaultAppearance": "toy",
-    "summary": "Standalone CAD Lycoming O-320-D2J (554 solids); timing and Option A separation are illustrative.",
+    "summary": "Standalone CAD Lycoming O-320-D2J (558 solids); timing and Option A separation are illustrative.",
     "capabilities": [
       {
         "kind": "animated",
@@ -555,20 +555,20 @@
       },
       {
         "kind": "parts",
-        "note": "554 named parts"
+        "note": "558 named parts"
       }
     ],
     "previewUrl": "./model-previews/lycoming-o320-d2j.webp",
     "sources": [
       {
-        "localUrl": "./lycoming-o320-d2j-operating-internals.glb.gz?v=06bf5724b35b",
+        "localUrl": "./lycoming-o320-d2j-operating-internals.glb.gz?v=9926446406cf",
         "compressed": true,
-        "transferBytes": 5246992,
-        "decodedBytes": 8993564,
-        "driveId": "1UmtfmQO1nEo-0Y6NM1VGwgTH4mzhSNVG"
+        "transferBytes": 5309333,
+        "decodedBytes": 9110116,
+        "driveId": "1Ob0SMfmzMGDhQaHW7bYlrfboXb3ai3NU"
       }
     ],
-    "contractUrl": "./lycoming-o320-d2j-contract.json?v=06bf5724b35b"
+    "contractUrl": "./lycoming-o320-d2j-contract.json?v=9926446406cf"
   },
   {
     "id": "bendix-s20-magneto",
