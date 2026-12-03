@@ -2,6 +2,7 @@
 // filters top-level engine systems from a model's component groups and picks a relevant icon key for each system.
 
 import { FOCUS_MODE_LABELS } from '../core/focus-style.mjs';
+import { groupComponentIds } from '../core/component-groups.mjs';
 
 /**
  * Top-level selectable systems for the floating player's compact dropdown.
@@ -25,25 +26,43 @@ export function selectableSystemGroups(groups = []) {
  */
 export function systemIconKey(groupId, label = '') {
   if (!groupId || groupId === 'all') return 'all';
-  const text = `${groupId} ${label}`.toLowerCase();
-  if (/(oil|lubric|sump|scavenge)/.test(text)) return 'oil';
-  if (/(ignit|spark|magneto|electr|starter|alternator|generator|charging)/.test(text)) return 'ignition';
-  if (/(exhaust)/.test(text)) return 'exhaust';
-  if (/(intake|induct|fuel|carb|boost|supercharg|throttle)/.test(text)) return 'intake';
-  if (/(cool|water|radiator)/.test(text)) return 'cooling';
-  if (/(crank|piston|rod|timing|cam|gear|valve|rocker|governor|vacuum|flywheel|bearing|drive|shaft|propeller)/.test(text)) return 'crank';
-  if (/(case|cylind|struct|hous|cover|liner|mount|clamp|stay)/.test(text)) return 'structure';
+  // Hyphens and underscores in ids separate words, so `\b` stems match the start of a word only ("showcase" is not a case).
+  const text = `${groupId} ${label}`.toLowerCase().replace(/[-_]+/g, ' ');
+  // Most specific first: a fuel or exhaust system that also names an electrical part keeps its own icon.
+  if (/\b(oil|lubric|sump|scaveng)/.test(text)) return 'oil';
+  if (/\bexhaust/.test(text)) return 'exhaust';
+  if (/\b(intake|induct|fuel|carb|inject|boost|supercharg|turbo|throttle)/.test(text)) return 'intake';
+  if (/\b(ignit|spark|magneto|electric|starter|alternator|generator|charging)/.test(text)) return 'ignition';
+  if (/\b(cool|water|radiator)/.test(text)) return 'cooling';
+  if (/\b(crankcase|case|cylind|struct|hous|covers?\b|liners?\b|mount|clamps?\b|stays?\b)/.test(text)) return 'structure';
+  if (/\b(crank|piston|rods?\b|connecting|timing|cams?\b|camshaft|gear|valve|rocker|governor|vacuum|flywheel|bearing|drive|shaft|propeller)/.test(text)) return 'crank';
   return 'all';
 }
 
 /**
+ * Whether the selected parts are still exactly the parts of `group`, so the strip may name that system.
+ * The Parts panel keeps the group as its list filter while parts are ticked and unticked, so the group alone is not enough.
+ * @param {Array<{ id: string, group: string, groups?: string[] }>} components
+ * @param {string} group
+ * @param {string[]} selectedIds
+ */
+export function selectionMatchesGroup(components, group, selectedIds) {
+  if (!group || group === 'all' || selectedIds.length === 0) return false;
+  const ids = groupComponentIds(components, group);
+  if (ids.length !== selectedIds.length) return false;
+  const selected = new Set(selectedIds);
+  return ids.every((id) => selected.has(id));
+}
+
+/**
  * Summarizes the active system and display view mode for the always-visible bottom status strip.
- * @param {{ group: string, selectedCount: number, selectionLabel?: string, focusMode?: 'highlight' | 'xray' | 'isolate' }} state
+ * Nothing counts as selected without selected parts; a system is named only while its parts are exactly the selection.
+ * @param {{ group: string, groupSelected?: boolean, selectedCount: number, selectionLabel?: string, focusMode?: 'highlight' | 'xray' | 'isolate' }} state
  * @param {Array<{ id: string, label: string }>} groups
  */
 export function summarizeSystemView(state, groups) {
-  const matchedGroup = state.group ? groups.find((g) => g.id === state.group) : undefined;
-  const hasSelection = Boolean(matchedGroup) || state.selectedCount > 0;
+  const hasSelection = state.selectedCount > 0;
+  const matchedGroup = hasSelection && state.group && state.groupSelected !== false ? groups.find((g) => g.id === state.group) : undefined;
   const systemLabel = matchedGroup
     ? matchedGroup.label.toUpperCase()
     : state.selectedCount > 0 && state.selectionLabel

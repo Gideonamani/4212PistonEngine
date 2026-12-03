@@ -1,4 +1,13 @@
+import type { Locator } from '@playwright/test';
 import { appReady, expect, onlyIn, test } from './fixtures';
+
+/** Sys View's own controls that can be reached right now, under 44 px. (The player's older rows are checked elsewhere.) */
+async function smallSysViewTargets(player: Locator) {
+  return player.evaluate((root) => [...root.querySelectorAll<HTMLElement>('[aria-label="Display view type"] button, select[aria-label="Engine system"], button[aria-expanded]')]
+    .filter((element) => element.getBoundingClientRect().width > 0 && getComputedStyle(element).visibility !== 'hidden')
+    .map((element) => ({ name: element.getAttribute('aria-label') || element.innerText.trim(), size: Math.min(element.getBoundingClientRect().width, element.getBoundingClientRect().height) }))
+    .filter((target) => target.size < 44));
+}
 
 onlyIn('phone-390');
 
@@ -20,17 +29,28 @@ test('Explore floating motion player: tucked Sys View drawer selects a system an
   const floatPlayer = page.getByTestId('motion-player-float');
   await expect(floatPlayer).toBeVisible();
 
-  // Always-visible bottom status strip starts tucked showing ALL SYSTEMS and Sys View.
-  const sysStrip = floatPlayer.getByRole('button', { name: /Sys View|Tuck/i });
-  await expect(sysStrip).toBeVisible();
+  // Always-visible bottom status strip starts tucked showing ALL SYSTEMS, with Sys View as its only control.
+  const sysStrip = floatPlayer.getByTestId('sys-view-status');
+  const sysToggle = floatPlayer.getByRole('button', { name: /Sys View|Tuck/i });
   await expect(sysStrip).toContainText('ALL SYSTEMS');
-  await expect(sysStrip).toContainText('Sys View');
-  await expect(sysStrip).toHaveAttribute('aria-expanded', 'false');
+  await expect(sysToggle).toHaveText('Sys View');
+  await expect(sysToggle).toHaveAttribute('aria-expanded', 'false');
+
+  // The strip stays slim, but the toggle's tap area is the full 44 px, and the tucked drawer's controls are out of reach.
+  const stripHeight = await sysStrip.evaluate((el) => el.parentElement!.getBoundingClientRect().height);
+  expect(stripHeight).toBeLessThanOrEqual(37);
+  const toggleBox = await sysToggle.boundingBox();
+  expect(Math.min(toggleBox!.width, toggleBox!.height)).toBeGreaterThanOrEqual(44);
+  const floatBox = await floatPlayer.boundingBox();
+  expect(toggleBox!.y + toggleBox!.height).toBeLessThanOrEqual(floatBox!.y + floatBox!.height + 0.5);
+  await expect(floatPlayer.getByRole('combobox', { name: 'Engine system' })).toBeHidden();
+  expect(await smallSysViewTargets(floatPlayer)).toEqual([]);
+  expect(await floatPlayer.evaluate((root) => [...root.querySelectorAll('[aria-label="Display view type"] button, select')].filter((el) => getComputedStyle(el).visibility !== 'hidden').length)).toBe(0);
 
   // Unfold Row 4.
-  await sysStrip.click();
-  await expect(sysStrip).toHaveAttribute('aria-expanded', 'true');
-  await expect(sysStrip).toContainText('Tuck');
+  await sysToggle.click();
+  await expect(sysToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(sysToggle).toHaveText('Tuck');
 
   // Display view buttons wait until a system is selected.
   const highlightBtn = floatPlayer.getByRole('button', { name: 'Highlight', exact: true });
@@ -50,16 +70,17 @@ test('Explore floating motion player: tucked Sys View drawer selects a system an
   await expect(highlightBtn).toBeEnabled();
   await expect(highlightBtn).toHaveAttribute('aria-pressed', 'true');
   await expect(sysStrip).toContainText('Highlight');
+  expect(await smallSysViewTargets(floatPlayer)).toEqual([]);
 
-  // Verify there is clear spacing between the view label ("Highlight") and the "Tuck" toggle.
-  const spacing = await sysStrip.evaluate((btn) => {
-    const viewEl = Array.from(btn.querySelectorAll('span')).find((el) => el.textContent?.trim() === 'Highlight');
-    const tuckEl = Array.from(btn.querySelectorAll('span')).find((el) => el.textContent?.trim() === 'Tuck');
-    if (!viewEl || !tuckEl) return null;
-    return tuckEl.getBoundingClientRect().left - viewEl.getBoundingClientRect().right;
-  });
-  expect(spacing).not.toBeNull();
-  expect(spacing!).toBeGreaterThanOrEqual(8);
+  // Verify there is clear spacing between the view label ("Highlight") and the "Tuck" toggle text.
+  const viewRight = await sysStrip.getByText('Highlight', { exact: true }).evaluate((el) => el.getBoundingClientRect().right);
+  const tuckLeft = await sysToggle.getByText('Tuck', { exact: true }).evaluate((el) => el.getBoundingClientRect().left);
+  expect(tuckLeft - viewRight).toBeGreaterThanOrEqual(8);
+
+  // Choosing the view already shown keeps it, as a radio button would.
+  await highlightBtn.click();
+  await expect(highlightBtn).toHaveAttribute('aria-pressed', 'true');
+  await expect(sysStrip).toContainText('Highlight');
 
   await xrayBtn.click();
   await expect(xrayBtn).toHaveAttribute('aria-pressed', 'true');
@@ -73,9 +94,9 @@ test('Explore floating motion player: tucked Sys View drawer selects a system an
   await sysSelect.selectOption('');
   await expect(highlightBtn).toBeDisabled();
   await expect(sysStrip).toContainText('ALL SYSTEMS');
-  await sysStrip.click();
-  await expect(sysStrip).toHaveAttribute('aria-expanded', 'false');
-  await expect(sysStrip).toContainText('Sys View');
+  await sysToggle.click();
+  await expect(sysToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(sysToggle).toHaveText('Sys View');
 
   problems.assertNone();
 });

@@ -48,6 +48,8 @@ const SYSTEM_ICONS: Record<string, LucideIcon> = {
 export type MotionPlayerSystemView = {
   /** Active component group id ('' when none). */
   group: string;
+  /** Whether the selected parts are still exactly that group's parts (see selectionMatchesGroup). */
+  groupSelected?: boolean;
   onSelectGroup: (groupId: string) => void;
   /** Number of currently selected/spotlit parts (covers direct 3D clicks as well as group picks). */
   selectedCount: number;
@@ -276,13 +278,13 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
       <>
         <div
           id={drawerId}
-          aria-hidden={!sysViewOpen}
-          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${sysViewOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+          inert={!sysViewOpen}
+          className={`grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-out motion-reduce:transition-none ${sysViewOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'}`}
         >
           <div className="overflow-hidden">
-            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-inset px-3.5 py-2.5 shadow-[inset_0_2px_5px_rgba(0,0,0,0.12)]">
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-inset px-3.5 py-2 shadow-[inset_0_2px_5px_rgba(0,0,0,0.12)]">
               {/* System selector pill */}
-              <div className="relative flex h-9 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-panel px-2.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-300">
+              <div className="relative flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-panel px-2.5 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-300">
                 <SystemIcon className={`h-3.5 w-3.5 shrink-0 ${summary.hasSelection ? 'text-teal-300' : 'text-slate-400'}`} aria-hidden="true" />
                 <span className="truncate font-mono text-[11px] font-bold tracking-wide text-slate-100">
                   {summary.systemLabel}
@@ -290,10 +292,9 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
                 <ChevronUp className="ml-auto h-3.5 w-3.5 shrink-0 text-slate-400 pointer-events-none" aria-hidden="true" />
                 <select
                   aria-label="Engine system"
-                  tabIndex={sysViewOpen ? 0 : -1}
                   value={selectValue}
                   onChange={(event) => handleSystemChange(event.target.value)}
-                  className="absolute inset-0 w-full cursor-pointer opacity-0"
+                  className="absolute -inset-px cursor-pointer opacity-0"
                 >
                   <option value="" className="bg-panel text-white">ALL SYSTEMS</option>
                   {summary.hasSelection && !summary.matchedGroup && (
@@ -311,7 +312,7 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
               <div
                 role="group"
                 aria-label="Display view type"
-                className="inline-flex shrink-0 items-center gap-0.5 rounded-xl border border-white/10 bg-panel p-0.5"
+                className="inline-flex shrink-0 items-center rounded-xl border border-white/10 bg-panel"
               >
                 {(FOCUS_MODES as FocusMode[]).map((mode) => {
                   const Icon = VIEW_ICONS[mode];
@@ -320,13 +321,13 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
                     <button
                       key={mode}
                       type="button"
-                      tabIndex={sysViewOpen ? 0 : -1}
                       disabled={!summary.hasSelection}
                       aria-pressed={selected}
                       aria-label={FOCUS_MODE_LABELS[mode]}
                       title={FOCUS_MODE_LABELS[mode]}
-                      onClick={() => systemView.onChooseFocusMode(mode)}
-                      className={`flex h-8 w-8 items-center justify-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+                      // The three views work like radio buttons: choosing the view already shown keeps it (choose() toggles it off).
+                      onClick={() => { if (!selected) systemView.onChooseFocusMode(mode); }}
+                      className={`flex h-11 w-11 items-center justify-center rounded-[0.7rem] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-teal-300 disabled:cursor-not-allowed disabled:opacity-40 ${
                         selected
                           ? 'bg-teal-400/20 text-teal-200 ring-1 ring-inset ring-teal-400/35'
                           : 'text-slate-400 hover:bg-white/5 hover:text-white'
@@ -341,15 +342,10 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
           </div>
         </div>
 
-        {/* Always-visible bottom status strip (same surface as Rows 1–3, no background highlight on tap) */}
-        <button
-          type="button"
-          aria-expanded={sysViewOpen}
-          aria-controls={drawerId}
-          onClick={() => setSysViewOpen((open) => !open)}
-          className="group flex w-full items-center justify-between gap-3 border-t border-white/10 px-3.5 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-300"
-        >
-          <span className="flex min-w-0 flex-1 items-center gap-1.5 font-mono text-[11px]">
+        {/* Always-visible bottom status strip: a slim status line (36 px) whose Sys View / Tuck toggle is the only control.
+            The toggle reaches 8 px up into the padding above it, so its tap area is the full 44 px without making the strip taller. */}
+        <div className="flex h-9 w-full items-center justify-between gap-3 border-t border-white/10 pl-3.5 pr-1.5">
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 font-mono text-[11px]" data-testid="sys-view-status">
             <SystemIcon className={`h-3.5 w-3.5 shrink-0 ${summary.hasSelection ? 'text-teal-300' : 'text-slate-400'}`} aria-hidden="true" />
             <span className={`truncate tracking-wide ${summary.hasSelection ? 'font-bold text-slate-100' : 'font-semibold text-slate-400'}`}>
               {summary.systemLabel}
@@ -361,11 +357,19 @@ export function CompactMotionPlayer({ features, snapshot, move, onClose, systemV
               </>
             )}
           </span>
-          <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-teal-300 transition-opacity [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-80 group-active:opacity-65">
-            <span>{sysViewOpen ? 'Tuck' : 'Sys View'}</span>
-            <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${sysViewOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-          </span>
-        </button>
+          <button
+            type="button"
+            aria-expanded={sysViewOpen}
+            aria-controls={drawerId}
+            onClick={() => setSysViewOpen((open) => !open)}
+            className="group relative -mt-2 flex h-11 min-w-11 shrink-0 items-end px-2 pb-2.5 text-[11px] font-semibold text-teal-300 outline-none"
+          >
+            <span className="flex items-center gap-1 rounded-md transition-opacity [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-80 group-active:opacity-65 group-focus-visible:ring-2 group-focus-visible:ring-teal-300 group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-panel">
+              <span>{sysViewOpen ? 'Tuck' : 'Sys View'}</span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${sysViewOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </span>
+          </button>
+        </div>
       </>
     )}
   </div>;

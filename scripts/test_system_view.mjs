@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { selectableSystemGroups, summarizeSystemView, systemIconKey } from '../src/viewer/controls/system-view.mjs';
+import { selectableSystemGroups, selectionMatchesGroup, summarizeSystemView, systemIconKey } from '../src/viewer/controls/system-view.mjs';
 
 describe('floating motion player Sys View helpers', () => {
   it('filters out All groups, nested component sub-groups, and power-path overlays', () => {
@@ -31,6 +31,29 @@ describe('floating motion player Sys View helpers', () => {
     assert.equal(systemIconKey('', 'All systems'), 'all');
   });
 
+  it('matches whole-word stems, most specific system first', () => {
+    assert.equal(systemIconKey('efi', 'Electronic fuel injection'), 'intake');
+    assert.equal(systemIconKey('crankcase', 'Crankcase halves'), 'structure');
+    assert.equal(systemIconKey('connecting-rods', 'Connecting rods'), 'crank');
+    assert.equal(systemIconKey('camshaft', 'Camshaft and lifters'), 'crank');
+    assert.equal(systemIconKey('display', 'Showcase stand'), 'all');
+    assert.equal(systemIconKey('props', 'Prototype brackets'), 'all');
+    assert.equal(systemIconKey('becam', 'Becaming'), 'all');
+  });
+
+  it('names a system only while its parts are exactly the selection', () => {
+    const components = [
+      { id: 'S01', group: 'sump' },
+      { id: 'S02', group: 'sump' },
+      { id: 'I01', group: 'ignition' },
+    ];
+    assert.equal(selectionMatchesGroup(components, 'sump', ['S02', 'S01']), true);
+    assert.equal(selectionMatchesGroup(components, 'sump', ['S01']), false);
+    assert.equal(selectionMatchesGroup(components, 'sump', ['S01', 'S02', 'I01']), false);
+    assert.equal(selectionMatchesGroup(components, 'sump', []), false);
+    assert.equal(selectionMatchesGroup(components, '', ['S01']), false);
+  });
+
   it('summarizes idle, system-selected, and direct-part-selected states for the bottom strip', () => {
     const groups = [
       { id: 'sump', label: 'Oil sump and filter' },
@@ -57,5 +80,20 @@ describe('floating motion player Sys View helpers', () => {
     assert.equal(directPick.systemLabel, 'INTAKE VALVE');
     assert.equal(directPick.iconKey, 'intake');
     assert.equal(directPick.viewLabel, 'Isolate');
+
+    // The Parts panel keeps its group filter after every part is unticked: nothing is selected, so nothing is named or enabled.
+    const emptied = summarizeSystemView({ group: 'sump', groupSelected: false, selectedCount: 0, focusMode: undefined }, groups);
+    assert.equal(emptied.hasSelection, false);
+    assert.equal(emptied.matchedGroup, undefined);
+    assert.equal(emptied.systemLabel, 'ALL SYSTEMS');
+
+    // Some parts unticked: the strip names the selection, not the whole system.
+    const partial = summarizeSystemView(
+      { group: 'sump', groupSelected: false, selectedCount: 2, selectionLabel: '2 components', focusMode: 'highlight' },
+      groups,
+    );
+    assert.equal(partial.hasSelection, true);
+    assert.equal(partial.matchedGroup, undefined);
+    assert.equal(partial.systemLabel, '2 COMPONENTS');
   });
 });
