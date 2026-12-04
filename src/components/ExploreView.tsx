@@ -3,18 +3,22 @@ import { CardThumbnail } from './CardThumbnail';
 import { CapabilityIcons, describeCapabilities } from './ModelCapabilities';
 import { useShellChrome } from './ShellChrome';
 import { modelRegistry, modelsByLabel } from '../data/modelRegistry';
+import type { PendingSharedView } from '../App';
 
 const ExploreViewer = React.lazy(() => import('../viewer/ExploreViewer'));
 
 interface ExploreViewProps {
   activeModelName: string;
   isViewerOpen: boolean;
+  /** A view from a shared link, put on the model it names once that model has loaded. */
+  sharedView?: PendingSharedView;
   onSelectModel: (model: string) => void;
 }
 
 export const ExploreView: React.FC<ExploreViewProps> = ({
   activeModelName,
   isViewerOpen,
+  sharedView,
   onSelectModel,
 }) => {
   const { exploreFullPage: isFullPage, setExploreFullPage } = useShellChrome();
@@ -64,6 +68,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
     <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-teal-300">Preparing interactive 3D viewer…</div>}>
       <ExploreViewer
         modelId={modelId}
+        sharedView={sharedView?.modelId === modelId ? sharedView : undefined}
         isFullPage={isFullPage}
         isFullscreen={isBrowserFullscreen}
         onToggleFullPage={onToggleFullPage}

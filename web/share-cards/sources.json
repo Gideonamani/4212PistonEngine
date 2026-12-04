@@ -1,0 +1,350 @@
+{
+  "schema": "4212.share-cards/v1",
+  "layout": 3,
+  "description": "What each link-preview card in this folder was made from: the SHA-256 of its picture (a path under web/) and its words. Made by scripts/build_share_cards.mjs; scripts/test_share_pages.mjs checks it.",
+  "cards": {
+    "share-cards/site.jpg": {
+      "layout": 3,
+      "image": "banners/fundamentals-and-classification.webp",
+      "image_sha256": "0b7cc4ab7cf33363e0963770c7ee49534c8974b65b019378a276d12c803d1c5d",
+      "kicker": "Interactive 3D study",
+      "title": "Aircraft piston engines, explored in 3D"
+    },
+    "share-cards/model-cylinder.jpg": {
+      "layout": 3,
+      "image": "model-previews/cylinder.webp",
+      "image_sha256": "838b394d7eed7586017cfc9734bd69332fd784bce8fb2b805a6745fc829220ac",
+      "kicker": "3D model",
+      "title": "Detailed operating cylinder"
+    },
+    "share-cards/model-gtsio520-h-v5-teaching-engine.jpg": {
+      "layout": 3,
+      "image": "model-previews/gtsio520-h-v5-teaching-engine.webp",
+      "image_sha256": "6d7d632194a6fac1fcb5af6afe15fa0aed1f24530b7de9d5923612db9b7d8458",
+      "kicker": "3D model",
+      "title": "Full six-cylinder engine"
+    },
+    "share-cards/model-gtsio520-h-r10-mechanism-study.jpg": {
+      "layout": 3,
+      "image": "model-previews/gtsio520-h-r10-mechanism-study.webp",
+      "image_sha256": "2fda7805ab678b36f6090ea2210c5b062124455ceea93558e9f5962ab41e2f6b",
+      "kicker": "3D model",
+      "title": "GTSIO-520-H whole engine, reconstruction draft (1,396 parts)"
+    },
+    "share-cards/model-wright-1903-engine.jpg": {
+      "layout": 3,
+      "image": "model-previews/wright-1903-engine.webp",
+      "image_sha256": "6d6a817d973db41c2e1ebd94103bf5ee9e818ca0294219dafba12db8141eb626",
+      "kicker": "3D model",
+      "title": "1903 Wright Flyer engine"
+    },
+    "share-cards/model-wright-1903-reconstruction.jpg": {
+      "layout": 3,
+      "image": "model-previews/wright-1903-reconstruction.webp",
+      "image_sha256": "076be84d2a4e04cb89f59d294b7179b5746abc26f011677fdfdf31c9cfd0e22a",
+      "kicker": "3D model",
+      "title": "1903 Wright engine, modelled part by part"
+    },
+    "share-cards/model-langley-manly-balzer-1903.jpg": {
+      "layout": 3,
+      "image": "model-previews/langley-manly-balzer-1903.webp",
+      "image_sha256": "2bbde05303877c6a7338090341f4ab410aeabd32fa5ee80b362e3e2908435a75",
+      "kicker": "3D model",
+      "title": "1903 Langley radial engine, modelled part by part"
+    },
+    "share-cards/model-gnome-monosoupape-1913.jpg": {
+      "layout": 3,
+      "image": "model-previews/gnome-monosoupape-1913.webp",
+      "image_sha256": "0a66031af8cb5626423aad4c48c8b858ded1735b2f403ccc6455a238266a4b03",
+      "kicker": "3D model",
+      "title": "1913 Gnome Monosoupape rotary engine, modelled part by part"
+    },
+    "share-cards/model-merlin-iii-operating-study-4.jpg": {
+      "layout": 3,
+      "image": "model-previews/merlin-iii-operating-study-4.webp",
+      "image_sha256": "0139c7dab4b852b691cd83dc303c85448c5be03c8a6ba496fc14482c0db7768d",
+      "kicker": "3D model",
+      "title": "Merlin III illustrative operating teaching engine (1,110 parts)"
+    },
+    "share-cards/model-hydraulic-tappet.jpg": {
+      "layout": 3,
+      "image": "model-previews/hydraulic-tappet.webp",
+      "image_sha256": "12843889fcb279b42e8bef472dee04d3e1f9b0f47a251dbd9056f7af00342cee",
+      "kicker": "3D model",
+      "title": "Hydraulic tappet internals"
+    },
+    "share-cards/model-oil-pump.jpg": {
+      "layout": 3,
+      "image": "model-previews/oil-pump.webp",
+      "image_sha256": "e7b3f5224e9ab5360c5895673365222173ed6e8d15cc2143a9755442078ef1c6",
+      "kicker": "3D model",
+      "title": "IO-520 oil pump and relief valve"
+    },
+    "share-cards/model-accessory-drives.jpg": {
+      "layout": 3,
+      "image": "model-previews/accessory-drives.webp",
+      "image_sha256": "e2f8aca85b94c423f5ae040c2b58be0269d75e4f5b3293267fedaf39bcc86767",
+      "kicker": "3D model",
+      "title": "GTSIO-520-H accessories and drives"
+    },
+    "share-cards/model-diesel-cylinder.jpg": {
+      "layout": 3,
+      "image": "model-previews/diesel-cylinder.webp",
+      "image_sha256": "2820bf108198e22f7936122ea0cdb96d8d2d7192c88beb8220d9a4631416aab8",
+      "kicker": "3D model",
+      "title": "4-stroke aircraft diesel cylinder"
+    },
+    "share-cards/model-two-stroke-cylinder.jpg": {
+      "layout": 3,
+      "image": "model-previews/two-stroke-cylinder.webp",
+      "image_sha256": "25e7732191136353759551918a34d51e865179f43e35c2845ec4fb80852ed2e3",
+      "kicker": "3D model",
+      "title": "2-stroke loop-scavenged cylinder"
+    },
+    "share-cards/model-lycoming-io320-b1a.jpg": {
+      "layout": 3,
+      "image": "model-previews/lycoming-io320-b1a.webp",
+      "image_sha256": "e386fc93d607cd59683b62c86e994e059f7eb5056ce673fde23aea1cec7c7422",
+      "kicker": "3D model",
+      "title": "Lycoming IO-320-B1A engine"
+    },
+    "share-cards/model-lycoming-o320-d2j.jpg": {
+      "layout": 3,
+      "image": "model-previews/lycoming-o320-d2j.webp",
+      "image_sha256": "37db8f6e49d62c6b12e8ccc86049d53ca684b855112ac19f95b92cfdc94b8fc2",
+      "kicker": "3D model",
+      "title": "Lycoming O-320-D2J engine"
+    },
+    "share-cards/model-bendix-s20-magneto.jpg": {
+      "layout": 3,
+      "image": "model-previews/bendix-s20-magneto.webp",
+      "image_sha256": "1a0b44db7547fe811b16ca3655e9d5e8fe1fc38507f503abfdaf35c7adb132c6",
+      "kicker": "3D model",
+      "title": "Bendix S-20 magneto, cutaway"
+    },
+    "share-cards/course-history-and-fundamentals.jpg": {
+      "layout": 3,
+      "image": "banners/history-and-fundamentals.webp",
+      "image_sha256": "1d155b43a3f8194b7e2d728106a0312a6dc19c1f6bed521ddd824aa384a496ea",
+      "kicker": "Course",
+      "title": "History & Fundamentals"
+    },
+    "share-cards/lesson-history-mechanical-engines.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-history-mechanical-engines.webp",
+      "image_sha256": "5d207ecfce452ca6b2ecb3ee44656df460646cfa328c31a7be4ad748ab15a673",
+      "kicker": "History & Fundamentals",
+      "title": "History of Mechanical Engines"
+    },
+    "share-cards/lesson-history-aircraft-engines.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-history-aircraft-engines.webp",
+      "image_sha256": "969d621c5af934067bd51f3df13907390de0d26133ea9732e2f4ac121d508115",
+      "kicker": "History & Fundamentals",
+      "title": "History of Aircraft Engines"
+    },
+    "share-cards/lesson-terminologies.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-terminologies.webp",
+      "image_sha256": "71ff608e0cedeea814fc9ba60a70362df3e9a4a343c6fa4c78059eb2e8ac3f45",
+      "kicker": "History & Fundamentals",
+      "title": "Terminologies"
+    },
+    "share-cards/course-fundamentals-and-classification.jpg": {
+      "layout": 3,
+      "image": "banners/fundamentals-and-classification.webp",
+      "image_sha256": "0b7cc4ab7cf33363e0963770c7ee49534c8974b65b019378a276d12c803d1c5d",
+      "kicker": "Course",
+      "title": "Fundamentals & Classification"
+    },
+    "share-cards/lesson-thermodynamic-cycles.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-thermodynamic-cycles.webp",
+      "image_sha256": "8bbe5d2305132fe5c0b3a49d85669cb2c38f079e08a3bb00039151e0c835f817",
+      "kicker": "Fundamentals & Classification",
+      "title": "Thermodynamic Cycles"
+    },
+    "share-cards/lesson-classification.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-classification.webp",
+      "image_sha256": "54bdb7abfe3ff5830b31591c7f9ebca11cc8c126629062660080cf8a5c20b88f",
+      "kicker": "Fundamentals & Classification",
+      "title": "Classification"
+    },
+    "share-cards/lesson-cooling-methods.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-cooling-methods.webp",
+      "image_sha256": "2d9831a7865c45d09868a7ece414682ef6f45c013fb32abfc009321e9d9e1ea9",
+      "kicker": "Fundamentals & Classification",
+      "title": "Cooling Methods"
+    },
+    "share-cards/lesson-parts-construction.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-parts-construction.webp",
+      "image_sha256": "931af4b69e6037b7662d9980753eb5e93bbe43e5e08c69e719a4ac666cafc120",
+      "kicker": "Fundamentals & Classification",
+      "title": "Parts and Construction"
+    },
+    "share-cards/lesson-two-stroke-cycle.jpg": {
+      "layout": 3,
+      "image": "banners/fundamentals-and-classification.webp",
+      "image_sha256": "0b7cc4ab7cf33363e0963770c7ee49534c8974b65b019378a276d12c803d1c5d",
+      "kicker": "Fundamentals & Classification",
+      "title": "Two-stroke cycle"
+    },
+    "share-cards/lesson-rotary-cycle.jpg": {
+      "layout": 3,
+      "image": "banners/fundamentals-and-classification.webp",
+      "image_sha256": "0b7cc4ab7cf33363e0963770c7ee49534c8974b65b019378a276d12c803d1c5d",
+      "kicker": "Fundamentals & Classification",
+      "title": "Rotary (Wankel) cycle"
+    },
+    "share-cards/course-valve-train-and-power.jpg": {
+      "layout": 3,
+      "image": "banners/valve-train-and-power.webp",
+      "image_sha256": "37df180db85e2eb32454aebe870861a23fe9b6d58d82d871ea20c91a5dd40915",
+      "kicker": "Course",
+      "title": "Valve Train, Accessories & Power Generation"
+    },
+    "share-cards/lesson-valve-operating.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-valve-operating.webp",
+      "image_sha256": "52d72065313006a906a2fa2a1fa9b9d1fa823b152d77dc2fbd140802678b4d88",
+      "kicker": "Valve Train, Accessories & Power Generation",
+      "title": "Valve Operating"
+    },
+    "share-cards/lesson-accessories-and-drives.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-accessories-and-drives.webp",
+      "image_sha256": "1e1ccedd809490b6e66e6ce980f77c1f3a61a7fe170279b41c319e821e963ddd",
+      "kicker": "Valve Train, Accessories & Power Generation",
+      "title": "Accessories & Drives"
+    },
+    "share-cards/lesson-power-generation.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-power-generation.webp",
+      "image_sha256": "119f655f3519c1d8ddf4a4e5bbd7241d8520e85493addc056ecc739e6f876664",
+      "kicker": "Valve Train, Accessories & Power Generation",
+      "title": "Power Generation"
+    },
+    "share-cards/course-breathing-and-performance.jpg": {
+      "layout": 3,
+      "image": "banners/breathing-and-performance.webp",
+      "image_sha256": "db4cc704841adf3b2a44162ab7271c5f5d579c5ef4e391e19e960b2f18e40ddf",
+      "kicker": "Course",
+      "title": "Breathing & Performance"
+    },
+    "share-cards/lesson-induction-exhaust.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-induction-exhaust.webp",
+      "image_sha256": "bee8f123ea95fae6fcf6c2aeadfbbb709d30effb11bbb38af906b499bc7cda68",
+      "kicker": "Breathing & Performance",
+      "title": "Induction & Exhaust"
+    },
+    "share-cards/lesson-performance-calculations.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-performance-calculations.webp",
+      "image_sha256": "1a1435585d34cc921f051065e6d0a74a2d7b76fc85720ad6c5897f55e77d72e6",
+      "kicker": "Breathing & Performance",
+      "title": "Performance Calculations"
+    },
+    "share-cards/lesson-factors-affecting-power.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-factors-affecting-power.webp",
+      "image_sha256": "8dcfafdae6135aa4ba0c802240f4e1d6a8dffcbb907374dba1a67d7ea1833fc9",
+      "kicker": "Breathing & Performance",
+      "title": "Factors Affecting Power"
+    },
+    "share-cards/course-requirements-and-malfunctions.jpg": {
+      "layout": 3,
+      "image": "banners/requirements-and-malfunctions.webp",
+      "image_sha256": "6906033397dcb085d138e39aa900fff88751e89a23ec8107a6baff23cb80f041",
+      "kicker": "Course",
+      "title": "Requirements & Malfunctions"
+    },
+    "share-cards/lesson-engine-requirements.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-engine-requirements.webp",
+      "image_sha256": "dd8bbbf2149de374446e67799b28dcc22d5523750d6c3d9ac6e2b7f86e38d0af",
+      "kicker": "Requirements & Malfunctions",
+      "title": "Engine Requirements"
+    },
+    "share-cards/lesson-operation-malfunctions.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-operation-malfunctions.webp",
+      "image_sha256": "5a3527fd323aa2f7f2aaeecaa4e5e9eb1345c7773cfe2bd898be095341315195",
+      "kicker": "Requirements & Malfunctions",
+      "title": "Operation Malfunctions"
+    },
+    "share-cards/course-maintenance-lsa-practicals.jpg": {
+      "layout": 3,
+      "image": "banners/maintenance-lsa-practicals.webp",
+      "image_sha256": "3c7285f41cfcbeb5482b9067a950dc0ec76d50b78a29fd78dc9df16602fd7999",
+      "kicker": "Course",
+      "title": "Maintenance, LSA & Practicals"
+    },
+    "share-cards/lesson-maintenance-servicing.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-maintenance-servicing.webp",
+      "image_sha256": "90453772f5998bb644bc2a4c74b2bac746827ecfc4f42ee77f5ce43522f13d82",
+      "kicker": "Maintenance, LSA & Practicals",
+      "title": "Maintenance & Servicing"
+    },
+    "share-cards/lesson-light-sport-aircraft.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-light-sport-aircraft.webp",
+      "image_sha256": "3ab720198f3d54a8469bdc7841a4960e496eca0a469dafdf886673478e40536e",
+      "kicker": "Maintenance, LSA & Practicals",
+      "title": "Light Sport Aircraft"
+    },
+    "share-cards/lesson-practicals.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-practicals.webp",
+      "image_sha256": "1ade87893039469a1dda06f9ca66931b7e021e007c8d3b9e51ee9d2d594b9e5a",
+      "kicker": "Maintenance, LSA & Practicals",
+      "title": "Practicals"
+    },
+    "share-cards/course-m2-cylinder-study.jpg": {
+      "layout": 3,
+      "image": "banners/m2-cylinder-study.webp",
+      "image_sha256": "9ca3a47382ca617532bebe680cb4e115dddae80c89c6eaada6b2c2986b152ce1",
+      "kicker": "Course",
+      "title": "Operating Cylinder Study"
+    },
+    "share-cards/lesson-m2-four-stroke-guided.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-m2-four-stroke-guided.webp",
+      "image_sha256": "e92f6f56d04440f6587628761b5fd5172d4cfb50a6fca14e98eff7e6d0029efa",
+      "kicker": "Operating Cylinder Study",
+      "title": "Follow one four-stroke cycle"
+    },
+    "share-cards/lesson-m2-cylinder-interfaces.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-m2-cylinder-interfaces.webp",
+      "image_sha256": "0ab90c629ed39f3f9470b52fd483d0bf9782e132e70d48f7efc41a7bd27396d6",
+      "kicker": "Operating Cylinder Study",
+      "title": "Explore how the cylinder parts fit"
+    },
+    "share-cards/course-internal-mechanisms.jpg": {
+      "layout": 3,
+      "image": "banners/internal-mechanisms.webp",
+      "image_sha256": "19292f80c62b83f2efb3f7948808846c259e3108f458044a6c921e0f198c2beb",
+      "kicker": "Course",
+      "title": "Internal Mechanisms and Assembly Interfaces"
+    },
+    "share-cards/lesson-hydraulic-tappet-internal-study.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-hydraulic-tappet-internal-study.webp",
+      "image_sha256": "136886f93039482f105632bf6776a2ba0687dc20d708f279ffe77ffc3be7302f",
+      "kicker": "Internal Mechanisms and Assembly Interfaces",
+      "title": "Inside the hydraulic tappet"
+    },
+    "share-cards/lesson-oil-pump-internal-study.jpg": {
+      "layout": 3,
+      "image": "thumbnails/lesson-oil-pump-internal-study.webp",
+      "image_sha256": "6645ce915c81bd9f856c2876aaa65a1c8332b776ff4999f19e5d66e4b6bb5d6c",
+      "kicker": "Internal Mechanisms and Assembly Interfaces",
+      "title": "Inside the oil pump and relief valve"
+    }
+  }
+}

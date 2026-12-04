@@ -56,7 +56,8 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
 IconButton.displayName = 'IconButton';
 
 /** The "‹ Back to …" link at the top of a screen. */
-export const BackLink: React.FC<{ label: string; ariaLabel: string; onClick: () => void }> = ({ label, ariaLabel, onClick }) => (
+/** `shortLabel`, if given, replaces `label` on the narrowest phones (below 360 px), where a header's tool buttons leave less room. */
+export const BackLink: React.FC<{ label: string; shortLabel?: string; ariaLabel: string; onClick: () => void }> = ({ label, shortLabel, ariaLabel, onClick }) => (
   <button
     type="button"
     onClick={onClick}
@@ -64,7 +65,7 @@ export const BackLink: React.FC<{ label: string; ariaLabel: string; onClick: () 
     aria-label={ariaLabel}
   >
     <ChevronLeft className="w-4 h-4" />
-    <span>{label}</span>
+    {shortLabel ? <><span className="whitespace-nowrap min-[360px]:hidden">{shortLabel}</span><span className="hidden whitespace-nowrap min-[360px]:inline">{label}</span></> : <span>{label}</span>}
   </button>
 );
 

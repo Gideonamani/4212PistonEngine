@@ -61,3 +61,12 @@ test('resolveLearn finds listed lessons and deep dives, and nothing for an unkno
   assert.equal(resolveLearn(tracks, { view: 'learn', course: 'nope' }).track, undefined);
   assert.deepEqual(resolveLearn(tracks, { view: 'explore' }), {});
 });
+
+test('an Explore route names its model and keeps a shared view as written', () => {
+  assert.deepEqual(parseHash('#/explore?model=cylinder'), { view: 'explore', model: 'cylinder' });
+  assert.deepEqual(parseHash('#/explore?model=cylinder&v=1&part=A,B&at=40'), { view: 'explore', model: 'cylinder', shared: 'v=1&part=A,B&at=40' });
+  assert.deepEqual(parseHash('#/explore?v=1&part=A'), { view: 'explore' }, 'a view without a model is the gallery');
+  for (const route of [{ view: 'explore', model: 'a b&c' }, { view: 'explore', model: 'cylinder', shared: 'v=1&part=Piston&cam=1,2,3,4,5,6' }]) {
+    assert.deepEqual(parseHash(formatRoute(route)), route);
+  }
+});

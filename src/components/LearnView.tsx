@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { CourseTrack, Lesson } from '../types/engine';
 import { BackLink, CardImage, CardRow, Chip, ReviewChip } from './ui';
 import { LessonStepViewer } from './LessonStepViewer';
+import { ShareButton } from './ShareDialog';
+import { shareLink } from '../routes/share-links.mjs';
 import { CourseHero } from './learn/CourseHero';
 import {
   BookOpen,
@@ -143,8 +145,17 @@ export const LearnView: React.FC<LearnViewProps> = ({ tracks, onSwitchToExploreM
   return (
     <div className="relative w-full h-full flex flex-col bg-canvas text-slate-100 overflow-y-auto select-none pb-24">
       <div className="px-4 pt-3 pb-2 flex flex-col gap-4 max-w-xl mx-auto w-full">
-        <div>
+        <div className="flex items-center justify-between">
           <BackLink label="All Courses" ariaLabel="Back to courses" onClick={backToCourses} />
+          <div className="-my-1.5 -mr-1.5">
+            <ShareButton
+              label="Share this course"
+              heading="Share this course"
+              description={`Whoever opens this link goes to the course “${activeTrack.title}”.`}
+              title={`${activeTrack.title} · Piston Engine Fundamentals`}
+              link={() => shareLink(new URL('.', location.href), { view: 'learn', course: activeTrack.id })}
+            />
+          </div>
         </div>
 
         <CourseHero track={activeTrack} progress={courseProgress} actionLabel={action.label} onAction={action.run} />

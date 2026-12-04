@@ -20,6 +20,7 @@ publish), then `AGENTS.md` (storage and validation rules), then the guides here.
 | [engine-platform-architecture.md](engine-platform-architecture.md) | guide | How more engines and modules plug into the same app. |
 | [flow-visuals.md](flow-visuals.md) | guide | How the airflow, oil-flow and torque-flow overlays are described as data, so a new engine or mechanism needs no new drawing code. |
 | [card-thumbnails.md](card-thumbnails.md) | guide | How course, lesson and Explore card images are built from `sources.json`. |
+| [sharing.md](sharing.md) | guide | Shared links: the share pages that give each model, course and lesson its own link preview, the preview cards, and the Explore view a link carries. |
 | [model-optimization.md](model-optimization.md) | guide | The optimised model release: method, measured results, and the manual publishing step. |
 | [release-rollback.md](release-rollback.md) | guide | Release snapshots and how to roll back. |
 | [manual-workflow.md](manual-workflow.md) | guide | From a manual to a modelled, animated teaching module. |

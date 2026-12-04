@@ -14,7 +14,9 @@
 export const MEDIA_FOLDERS = Object.freeze(['lesson-media/', 'audio/']);
 
 // The worker itself, source maps, model and CAD files, and the files a host serves about the site rather than for it.
-const LEFT_OUT = [/^sw\.js$/, /\.map$/, /\.(glb|gltf|stl|step|stp|fcstd|blend)(\.gz)?$/i, /^\.nojekyll$/, /^CNAME$/, /(^|\/)\.DS_Store$/];
+// The share pages and their preview cards (scripts/share/share-pages.mjs) are for link previews and send a visitor on to the app at once,
+// so they are not kept either.
+const LEFT_OUT = [/^sw\.js$/, /\.map$/, /\.(glb|gltf|stl|step|stp|fcstd|blend)(\.gz)?$/i, /^\.nojekyll$/, /^CNAME$/, /(^|\/)\.DS_Store$/, /^s\//, /^share-cards\//];
 
 /**
  * Splits the built site's files (paths relative to its root, with forward slashes) into what is saved at install and what on demand.

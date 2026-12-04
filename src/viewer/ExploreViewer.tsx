@@ -10,6 +10,10 @@ import { PartCard } from './PartCard';
 import { useDrawerHeight, useFloatingPosition } from './useFloatingPanel';
 import { cycleMeta, cycleState } from './engineering/cycle-model.mjs';
 import { selectionMatchesGroup } from './controls/system-view.mjs';
+import { applySharedView, captureSharedView, formatSharedView, parseSharedView, skippedNotice } from './core/shared-view.mjs';
+import { shareLink } from '../routes/share-links.mjs';
+import { ShareDialog } from '../components/ShareDialog';
+import type { PendingSharedView } from '../App';
 
 const PLAYER_PREFERENCE = '4212-explore-show-player';
 const SHOW_PART_CARD_PREFERENCE = '4212-explore-show-part-card';
@@ -27,6 +31,8 @@ const writeShowPartCardPreference = (value: boolean) => { try { localStorage.set
 
 type ExploreViewerProps = {
   modelId: string;
+  /** A view from a shared link, put on the model once it has loaded (each `key` once). */
+  sharedView?: PendingSharedView;
   isFullPage?: boolean;
   isFullscreen?: boolean;
   onToggleFullPage?: () => void;
@@ -37,7 +43,7 @@ type ExploreViewerProps = {
  * The Explore screen's viewer: the canvas with its round tool buttons, hotspots and the motion player, and the controls panel (the model's
  * description and how to move it, then the Parts / Motion / Spotlight / Section / Look tabs). No text sits over the model itself.
  */
-export default function ExploreViewer({ modelId, isFullscreen = false, onToggleFullscreen }: ExploreViewerProps) {
+export default function ExploreViewer({ modelId, sharedView, isFullscreen = false, onToggleFullscreen }: ExploreViewerProps) {
   const viewer = useModelViewer(modelId, 'explore');
   const [controlsOpen, setControlsOpen] = useState(true);
   const [cycleSplit, setCycleSplit] = useState(false);
@@ -82,6 +88,48 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
     prevCycleEnabledRef.current = enabled;
   }, [snapshot.cycleEnabled]);
   useEffect(() => { if (!snapshot.selectedId) setSplitPartCardOpen(false); }, [snapshot.selectedId]);
+
+  // A shared link's view goes on once its model has loaded, after the adapter has framed the model, so the link's camera wins.
+  const appliedShare = useRef<number>(undefined);
+  const [shareNotice, setShareNotice] = useState('');
+  const { session, partSelection, runtimeRef } = viewer;
+  useEffect(() => {
+    if (!sharedView || !session || appliedShare.current === sharedView.key) return;
+    appliedShare.current = sharedView.key;
+    const frame = requestAnimationFrame(() => {
+      const skipped = applySharedView(parseSharedView(sharedView.query), {
+        features: session.features,
+        snapshot: session.snapshot,
+        selection: partSelection,
+        setCamera: ([px, py, pz, tx, ty, tz]) => {
+          const runtime = runtimeRef.current;
+          if (!runtime) return;
+          runtime.camera.position.set(px, py, pz);
+          runtime.controls.target.set(tx, ty, tz);
+          runtime.controls.update();
+          runtime.render();
+        },
+      });
+      setShareNotice(skippedNotice(skipped));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [sharedView?.key, session]);
+
+  // "Share this view": the link is made when asked for, from what is on screen at that moment.
+  const shareTrigger = useRef<HTMLElement | null>(null);
+  const [shareUrl, setShareUrl] = useState('');
+  const openShare = (trigger: HTMLElement) => {
+    const runtime = runtimeRef.current;
+    const view = captureSharedView({
+      snapshot,
+      features,
+      selectedIds: partSelection?.selectedIds(),
+      camera: runtime ? { position: runtime.camera.position, target: runtime.controls.target } : undefined,
+    });
+    shareTrigger.current = trigger;
+    setShareUrl(shareLink(new URL('.', location.href), { view: 'explore', model: modelId, shared: formatSharedView(view) }));
+  };
+  const closeShare = () => { setShareUrl(''); shareTrigger.current?.focus(); };
 
   if (!definition) return <UnknownModel modelId={modelId} />;
 
@@ -131,6 +179,11 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
         {onToggleFullscreen && <ToolbarButton label={isFullscreen ? 'Exit browser fullscreen' : 'Open browser fullscreen'} title={isFullscreen ? 'Exit browser fullscreen' : 'Open browser fullscreen'} active={isFullscreen} onClick={onToggleFullscreen}>{isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</ToolbarButton>}
         {hasPanel && !cycleSplitActive && <ToolbarButton label={controlsOpen ? 'Hide Explore controls' : 'Show Explore controls'} title={controlsOpen ? 'Hide Explore controls' : 'Show Explore controls'} active={controlsOpen} onClick={() => setControlsOpen((open) => !open)}><SlidersHorizontal className="h-4 w-4" /></ToolbarButton>}
       </ViewerHeader>
+
+      {shareNotice && <div role="status" className="absolute left-3 top-3 z-20 flex max-w-[min(22rem,calc(100%-1.5rem))] items-start gap-1 rounded-xl border border-amber-300/30 bg-panel/95 py-1 pl-3 pr-1 text-[11.5px] leading-snug text-amber-100 shadow-xl backdrop-blur">
+        <span className="py-2">{shareNotice}</span>
+        <button type="button" onClick={() => setShareNotice('')} aria-label="Dismiss" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-teal-300"><X className="h-3.5 w-3.5" aria-hidden="true" /></button>
+      </div>}
 
       {!!features?.hotspots?.items.length && <div className="absolute inset-x-3 bottom-3 z-20 rounded-xl border border-slate-700/80 bg-panel/94 p-2 shadow-xl backdrop-blur sm:inset-x-auto sm:left-3 sm:max-w-[calc(100%-1.5rem)]">
         <HotspotChips viewer={viewer} />
@@ -208,10 +261,19 @@ export default function ExploreViewer({ modelId, isFullscreen = false, onToggleF
         showPartCard={showPartCard}
         onToggleShowPartCard={toggleShowPartCard}
         onOpenCycleSplit={canCycleSplit ? () => setCycleSplit(true) : undefined}
+        onShare={openShare}
         drawerRef={drawerRef}
         drawer={drawer}
       />
     )}
+
+    {shareUrl && <ShareDialog
+      heading="Share this view"
+      description={`Whoever opens this link sees the ${definition.label} as it is on your screen now: the same parts, motion, cut and camera.`}
+      title={`${definition.label} · Piston Engine Fundamentals`}
+      url={shareUrl}
+      onClose={closeShare}
+    />}
   </section>;
 }
 
