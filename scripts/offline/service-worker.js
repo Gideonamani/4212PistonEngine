@@ -91,6 +91,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // A share page (s/…, scripts/share/share-pages.mjs) is not the app: it goes to the network as it is, and is never saved as the app's page.
+  if (request.mode === 'navigate' && url.href.startsWith(`${SCOPE}s/`)) return;
   if (request.mode === 'navigate' && url.href.startsWith(SCOPE)) { event.respondWith(fromNetworkThenShell(request)); return; }
   if (url.href.startsWith(SCOPE)) {
     const path = url.pathname.slice(new URL(SCOPE).pathname.length);

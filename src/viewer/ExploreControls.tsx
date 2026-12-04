@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Hand, X } from 'lucide-react';
+import { ChevronDown, Hand, Share2, X } from 'lucide-react';
 import { useStoredChoice } from '../data/localChoice';
 import { ControlsBody } from './controls/ControlsBody';
 import { DockTabs } from './controls/DockTabs';
@@ -15,6 +15,8 @@ type ExploreControlsProps = {
   showPartCard?: boolean;
   onToggleShowPartCard?: () => void;
   onOpenCycleSplit?: () => void;
+  /** Open "Share this view"; it is given the button, to put focus back on when the dialog closes. */
+  onShare?: (trigger: HTMLElement) => void;
   /** Under the model (below `lg`) the drawer's height can be dragged from the bar along its top edge. */
   drawerRef?: React.RefObject<HTMLElement | null>;
   drawer?: ReturnType<typeof useDrawerHeight>;
@@ -32,7 +34,7 @@ const ABOUT_CHOICES = ['open', 'closed'] as const;
  * Under the model, a bar along the panel's top edge drags it taller or shorter (the height is remembered on this device).
  * A model with no tabs (a scan with only a guided tour) still gets its description here.
  */
-export function ExploreControls({ viewer, controls, onClose, showPartCard, onToggleShowPartCard, onOpenCycleSplit, drawerRef, drawer }: ExploreControlsProps) {
+export function ExploreControls({ viewer, controls, onClose, showPartCard, onToggleShowPartCard, onOpenCycleSplit, onShare, drawerRef, drawer }: ExploreControlsProps) {
   const { definition, snapshot } = viewer;
   const hint = useViewerHint(viewer);
   const [aboutChoice, chooseAbout] = useStoredChoice<(typeof ABOUT_CHOICES)[number]>(ABOUT_KEY, ABOUT_CHOICES);
@@ -59,6 +61,7 @@ export function ExploreControls({ viewer, controls, onClose, showPartCard, onTog
             <ChevronDown className={`h-[18px] w-[18px] shrink-0 text-slate-400 transition-transform ${aboutOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
         </h2>
+        {onShare && <button type="button" onClick={(event) => onShare(event.currentTarget)} aria-haspopup="dialog" title="Share this view" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 outline-none hover:bg-slate-800 hover:text-white focus-visible:ring-2 focus-visible:ring-teal-300" aria-label="Share this view"><Share2 className="h-4 w-4" aria-hidden="true" /></button>}
         <button type="button" onClick={onClose} className="-mr-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400 outline-none hover:bg-slate-800 hover:text-white focus-visible:ring-2 focus-visible:ring-teal-300" aria-label="Hide Explore controls"><X className="h-4 w-4" aria-hidden="true" /></button>
       </div>
       {aboutOpen && <div id="explore-about" className="space-y-2 pb-3">

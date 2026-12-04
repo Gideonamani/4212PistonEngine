@@ -10,11 +10,16 @@ import { EngineInfoModal } from './components/EngineInfoModal';
 import { useShellChrome } from './components/ShellChrome';
 import { loadProductionData } from './data/loadProductionData';
 import { modelRegistry, modelsById, modelsByLabel } from './data/modelRegistry';
-import { resolveLearn } from './routes/route.mjs';
-import { navigate, useRoute } from './routes/useRoute';
+import { parseHash, resolveLearn } from './routes/route.mjs';
+import { navigate, useRoute, type Route } from './routes/useRoute';
 import { useTheme } from './theme/useTheme';
 
-const requestedModelName = () => modelsById[new URLSearchParams(location.search).get('model') || '']?.label;
+/** The model the address opens: #/explore?model=<id>, or the older ?model=<id> before the hash. */
+const addressedModel = (route: Route) => (route.view === 'explore' && route.model ? modelsById[route.model] : undefined);
+const requestedModelName = () => (addressedModel(parseHash(location.hash)) ?? modelsById[new URLSearchParams(location.search).get('model') || ''])?.label;
+
+/** A view someone shared (src/viewer/core/shared-view.mjs), waiting for its model to load. `key` tells one opening of a link from the next. */
+export type PendingSharedView = { modelId: string; query: string; key: number };
 
 export default function App() {
   const route = useRoute();
@@ -29,6 +34,7 @@ export default function App() {
   const [loadError, setLoadError] = useState<string>('');
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [quizLessonId, setQuizLessonId] = useState<string>();
+  const [sharedView, setSharedView] = useState<PendingSharedView>();
 
   const availableModels = modelRegistry.map((model) => model.label);
 
@@ -46,6 +52,27 @@ export default function App() {
       });
     return () => { current = false; };
   }, [loadAttempt]);
+
+  // A link to a model (and perhaps a view of it) opens that model. Its view goes to the viewer, and the address keeps only the model, so a
+  // reload later shows the model as it is then, not the view the link once carried.
+  const addressed = addressedModel(route);
+  const sharedQuery = route.view === 'explore' ? route.shared : undefined;
+  useEffect(() => {
+    if (!addressed) return;
+    setActiveModelName(addressed.label);
+    setIsExploreViewerOpen(true);
+    if (sharedQuery) {
+      setSharedView({ modelId: addressed.id, query: sharedQuery, key: Date.now() });
+      navigate({ view: 'explore', model: addressed.id }, { replace: true });
+    }
+  }, [addressed?.id, sharedQuery]);
+
+  // The address follows the open model, so every model can be bookmarked and shared. replace: opening a model adds no Back press.
+  useEffect(() => {
+    if (activeView !== 'explore' || sharedQuery) return;
+    const model = isExploreViewerOpen ? modelsByLabel[activeModelName]?.id : undefined;
+    navigate(model ? { view: 'explore', model } : { view: 'explore' }, { replace: true });
+  }, [activeView, isExploreViewerOpen, activeModelName]);
 
   // Escape exits the in-app full-page layout. Browser fullscreen has its own native Escape handling.
   useEffect(() => {
@@ -122,6 +149,7 @@ export default function App() {
           <ExploreView
             activeModelName={activeModelName}
             isViewerOpen={isExploreViewerOpen}
+            sharedView={sharedView}
             onSelectModel={(model) => {
               setActiveModelName(model);
               setIsExploreViewerOpen(true);
