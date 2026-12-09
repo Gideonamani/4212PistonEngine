@@ -1,6 +1,6 @@
 # Project storage and validation
 
-- CAD reconstruction, validation and release work belongs to MEDIS (Mechanical Engineering Design Intelligence System), which now lives in the `Gideonamani/lycoming-io320-ttc` repository. The earlier `EngineReverseEngineering_MEDIS` repository (split out on 24 October 2026) was on a local machine that was lost, and none of its scripts or documents survived. References to it in this repository's docs describe how the earlier models were made, not tools that can be run; what is needed again is recreated in lycoming-io320-ttc. This repository holds the student site: viewer code, lesson packs, the model registry and the shipped contracts.
+- CAD reconstruction, validation and release work belongs to MEDIS (Mechanical Engineering Design Intelligence System), which lives in the public [Gideonamani/medis](https://github.com/Gideonamani/medis) repository (formerly the private `lycoming-io320-ttc`, now an archive). The earlier `EngineReverseEngineering_MEDIS` repository (split out on 24 October 2026) was on a local machine that was lost, and none of its scripts or documents survived. References to it in this repository's docs describe how the earlier models were made, not tools that can be run; what is needed again is recreated in lycoming-io320-ttc. This repository holds the student site: viewer code, lesson packs, the model registry and the shipped contracts.
 
 
 - Keep editable FreeCAD/Blender/STEP sources and exported GLB models in the existing Google Drive project folders. Never commit CAD/model binaries to Git. Keep the editable originals in Drive too: there is no local copy.
@@ -22,4 +22,4 @@ Claude Code, OpenAI Codex and Google Antigravity all work on this repository, ea
 - **Shared interfaces change in the open.** What one repository produces and the other reads (the study contract schema, clip names and roles, part catalogues, release records, Drive manifests) changes only in a pull request that says so in its title, with the matching pull request in the other repository linked.
 - **Done means checked.** Run the checks below before calling work finished, quote the result, and say plainly what was not checked.
 - **Secrets** go in GitHub secrets or the agent's environment settings, never in the repository, an issue or a chat.
-- **The other repository.** `Gideonamani/lycoming-io320-ttc` (MEDIS) produces the models, contracts and part catalogues this site shows.
+- **The other repository.** [Gideonamani/medis](https://github.com/Gideonamani/medis) (MEDIS, formerly `lycoming-io320-ttc`) produces the models, contracts and part catalogues this site shows.

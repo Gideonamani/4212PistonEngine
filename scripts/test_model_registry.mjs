@@ -55,7 +55,7 @@ for (const model of registry) {
   assert.equal(catalogue.parts.length,Number(/^(\d+) named parts$/.exec(model.capabilities.find(item=>item.kind==='parts').note)?.[1]),`${model.id}: the parts note counts the catalogue`);
 }
 
-// The two Lycoming engines are baked animated studies (scripts/bake_web_motion.py in lycoming-io320-ttc): a GLB with its clips inside, and a
+// The two Lycoming engines are baked animated studies (scripts/bake_web_motion.py in medis): a GLB with its clips inside, and a
 // contract that lists them and is bound to that exact GLB by its SHA-256. The ?v= tokens are the first 12 digits of that hash, as for the
 // other studies, so a replaced file cannot keep the cached contract of the old one.
 for (const id of ['lycoming-io320-b1a','lycoming-o320-d2j']) {

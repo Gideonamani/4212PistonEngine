@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { appReady, expect, onlyIn, test } from './fixtures';
 
 // The two Lycoming engines are baked studies: one GLB with its animation clips inside and a contract that lists them (scripts/bake_web_motion.py in
-// lycoming-io320-ttc). Each test opens the engine, checks it opens in Toy plastic, walks every motion the contract declares through the Motion tab's
+// medis). Each test opens the engine, checks it opens in Toy plastic, walks every motion the contract declares through the Motion tab's
 // pager, checks that the exploded view really spreads the model, taps a part to have it named, and turns on the cycle overlay. Software drawing makes
 // each engine a slow test, so they run on two sizes only.
 

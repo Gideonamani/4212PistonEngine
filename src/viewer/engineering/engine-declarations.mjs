@@ -124,7 +124,7 @@ export const ENGINE_DECLARATIONS = {
 };
 
 /**
- * The two Lycoming four-cylinder engines baked in lycoming-io320-ttc. The O-320-D2J's internals reuse the IO-320 design, so both carry the
+ * The two Lycoming four-cylinder engines baked in medis. The O-320-D2J's internals reuse the IO-320 design, so both carry the
  * same part names. Cylinder 1's phase is measured from the baked operating clip, not assumed: at 0 % cylinder 1 is at firing TDC with both
  * valves shut, and the firing TDCs fall at 0°, 180°, 360° and 540° for cylinders 1, 3, 2 and 4. scripts/test_cycle_timing.mjs measures the
  * clip again, so a re-bake that moves the timing fails a test instead of drawing the wrong stroke.
