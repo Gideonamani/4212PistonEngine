@@ -6,6 +6,9 @@ import { ChevronLeft, ChevronRight, Columns2, Info, Maximize2, Minimize2 } from 
 import confetti from 'canvas-confetti';
 import { completeLesson, getLessonProgress, saveLessonStep } from '../data/lessonProgress';
 import { BackLink, IconButton, ReviewChip } from './ui';
+import { ShareButton } from './ShareDialog';
+import { parseHash } from '../routes/route.mjs';
+import { shareLink } from '../routes/share-links.mjs';
 import { ProgressNavigator, ProgressSheet, type ProgressItem } from './ProgressNavigator';
 import { EvidenceDialog, stepHasEvidence } from './lesson/EvidenceDialog';
 import { GuidedPrompt } from './lesson/GuidedPrompt';
@@ -197,11 +200,22 @@ export const LessonStepViewer: React.FC<LessonStepViewerProps> = ({
       <div className={side ? `mx-auto grid w-full max-w-6xl flex-1 content-start items-start gap-x-4 px-4 pb-4 ${twoColumns ? 'grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] grid-rows-[auto_auto_1fr]' : 'grid-cols-1'}` : 'contents'}>
         {/* Top Navigation Bar */}
         <div className={`flex items-center justify-between ${side ? `pt-3 pb-1 ${twoColumns ? 'col-start-2 row-start-1' : ''}` : 'px-5 pt-3 pb-1'}`}>
-          <BackLink label="Back to Lessons" ariaLabel="Back to lessons" onClick={onBackToLessons} />
+          <BackLink label="Back to Lessons" shortLabel="Lessons" ariaLabel="Back to lessons" onClick={onBackToLessons} />
           <div className="-my-1.5 -mr-1.5 flex items-center">
             <TextSizeControl value={textSize.id} onChange={chooseTextSize} />
             {canChooseLayout && <IconButton size="sm" label="Side-by-side layout" title="Show the model beside the text" active={side} onClick={() => chooseLayout(side ? 'stacked' : 'side')}><Columns2 className="h-4 w-4" /></IconButton>}
             {stepHasEvidence(currentStep) && <IconButton ref={evidenceButtonRef} size="sm" label="Open evidence and scope note" aria-haspopup="dialog" aria-controls="lesson-evidence-dialog" onClick={() => setIsEvidenceOpen(true)}><Info className="h-4 w-4" /></IconButton>}
+            <ShareButton
+              label="Share this lesson"
+              heading="Share this lesson"
+              description={currentStepIndex > 0 ? `Whoever opens this link goes to step ${currentStepIndex + 1} of “${lesson.title}”.` : `Whoever opens this link goes to the start of “${lesson.title}”.`}
+              title={`${lesson.title} · Piston Engine Fundamentals`}
+              link={() => {
+                const route = parseHash(location.hash);
+                const course = route.view === 'learn' ? route.course : undefined;
+                return shareLink(new URL('.', location.href), course ? { view: 'learn', course, lesson: lesson.id, step: currentStepIndex + 1 } : route);
+              }}
+            />
             <IconButton size="sm" label={isImmersive ? 'Exit full-screen lesson' : 'Open full-screen lesson'} active={isImmersive} onClick={toggleImmersive}>{isImmersive ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</IconButton>
           </div>
         </div>

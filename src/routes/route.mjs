@@ -1,9 +1,12 @@
 // The app's address, kept in the URL hash so every screen can be bookmarked and the browser Back button works:
-//   #/explore    #/check    #/credits    #/learn    #/learn/<course>    #/learn/<course>/<lesson>/step/<n>    #/learn/<course>/<lesson>/complete
+//   #/explore    #/explore?model=<id>    #/check    #/credits    #/learn    #/learn/<course>    #/learn/<course>/<lesson>/step/<n>
+//   #/learn/<course>/<lesson>/complete
+// An open Explore model may carry a shared view after its id (#/explore?model=<id>&v=1&part=…, src/viewer/core/shared-view.mjs); `view`
+// keeps those parameters as written, for the viewer to read.
 // Pure functions only; useRoute.ts connects them to the browser.
 
 /**
- * @typedef {{ view: 'explore' } | { view: 'check' } | { view: 'credits' } | { view: 'learn', course?: string, lesson?: string, step?: number, complete?: boolean }} Route
+ * @typedef {{ view: 'explore', model?: string, shared?: string } | { view: 'check' } | { view: 'credits' } | { view: 'learn', course?: string, lesson?: string, step?: number, complete?: boolean }} Route
  */
 
 const safeDecode = (part) => {
@@ -16,10 +19,11 @@ const safeDecode = (part) => {
  * @returns {Route}
  */
 export function parseHash(hash) {
-  const [view, course, lesson, tail, number] = hash.replace(/^#\/?/, '').split('/').map(safeDecode);
+  const [path, query = ''] = hash.replace(/^#\/?/, '').split(/\?(.*)/s);
+  const [view, course, lesson, tail, number] = path.split('/').map(safeDecode);
   if (view === 'check') return { view: 'check' };
   if (view === 'credits') return { view: 'credits' };
-  if (view !== 'learn') return { view: 'explore' };
+  if (view !== 'learn') return exploreRoute(query);
   const route = { view: 'learn' };
   if (course) route.course = course;
   if (course && lesson) {
@@ -30,12 +34,23 @@ export function parseHash(hash) {
   return route;
 }
 
+/** Explore, with the model and shared view its query names. */
+function exploreRoute(query) {
+  const params = new URLSearchParams(query);
+  const model = params.get('model');
+  if (!model) return { view: 'explore' };
+  params.delete('model');
+  const shared = params.toString().replace(/%2C/g, ',');
+  return shared ? { view: 'explore', model, shared } : { view: 'explore', model };
+}
+
 /**
  * The hash for a route; parseHash(formatRoute(route)) gives the route back.
  * @param {Route} route
  * @returns {string}
  */
 export function formatRoute(route) {
+  if (route.view === 'explore' && route.model) return `#/explore?model=${encodeURIComponent(route.model)}${route.shared ? `&${route.shared}` : ''}`;
   if (route.view !== 'learn') return `#/${route.view}`;
   let hash = '#/learn';
   if (route.course) {

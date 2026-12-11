@@ -52,9 +52,10 @@ test('the part card and the controls drawer stay where the learner puts them, an
   await centre.click();
   await expect(centre).toHaveAttribute('aria-checked', 'true');
 
-  // After a reload the drawer keeps its height, the card its place and the switch its choice.
+  // After a reload the drawer keeps its height, the card its place and the switch its choice. The address names the open model
+  // (#/explore?model=cylinder), so the reload opens the viewer again by itself, without the gallery.
+  await expect(page).toHaveURL(/#\/explore\?model=cylinder$/);
   await page.reload(); await appReady(page);
-  await page.locator('button[aria-describedby="capabilities-cylinder"]').click();
   await expect(component).toBeVisible({ timeout: 120_000 });
   await expect.poll(async () => Math.round((await panel.boundingBox())!.height)).toBe(dragged);
   await component.selectOption({ label: 'Exhaust outer valve spring' });

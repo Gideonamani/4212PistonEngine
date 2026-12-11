@@ -37,7 +37,7 @@ test('the saved copy is renamed when any file changes, and only then', () => {
   assert.match(cacheVersion(build), /^[0-9a-z]+$/);
 });
 
-test('the build writes the worker after pruning the models, so it lists only what is deployed', () => {
+test('the build writes the worker last, after pruning the models and writing the share pages, so it lists only what is deployed', () => {
   const build = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts.build;
-  assert.match(build, /prune_deployed_models\.mjs && node scripts\/build_service_worker\.mjs/);
+  assert.match(build, /prune_deployed_models\.mjs && node scripts\/build_share_pages\.mjs && node scripts\/build_service_worker\.mjs$/);
 });
