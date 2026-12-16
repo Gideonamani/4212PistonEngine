@@ -20,7 +20,7 @@ test('MEDIS system membership is additive to the existing baked study contract',
       primarySystem: 'lubrication',
       secondarySystems: ['induction', 'power_section'],
       role: 'component',
-      teardownLayer: 2,
+      teardownLayer: 1, // raw O-320 sump tier 2, shifted to outer-first zero-based metadata
       interfaceNote: 'Wet sump incorporates intake passages and closes the crankcase.',
     }],
   };

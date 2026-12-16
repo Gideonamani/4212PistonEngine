@@ -17,7 +17,11 @@ The legacy group, part identity, asset SHA-256, motion definitions, and schema
 remain unchanged. The current consumer treats the new fields as additive and
 continues to use legacy groups; this change does not implement system navigation
 or change learner presentation. Do not use `teardownLayer` as a motion command;
-it describes the producer's existing disassembly order. Consumer taxonomy
+it describes the producer's existing disassembly order, from layer 0 (or the
+lowest present number) outermost to the highest layer for the fixed anchor.
+Layers may have gaps; they are ordinal, not motion time. Marked contracts allow
+only `component`, `hardware`, `seal`, `blanking_cover`, and `cosmetic` roles.
+Consumer taxonomy
 validation/navigation is a subsequent phase, not a reason to alter the motion API.
 
 `scripts/test_medis_system_membership.mjs` exercises the existing compatibility
